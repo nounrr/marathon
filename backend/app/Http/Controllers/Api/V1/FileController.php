@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Models\MedicalCertificate;
+use App\Models\Message;
 use App\Models\Order;
 use App\Models\VolunteerCertificate;
 use Illuminate\Support\Facades\Storage;
@@ -32,5 +33,12 @@ class FileController extends Controller
     public function volunteerCertificate(VolunteerCertificate $certificate): StreamedResponse
     {
         return Storage::disk('local')->response($certificate->file_path, 'attestation-benevole.pdf');
+    }
+
+    public function chatAttachment(Message $message): StreamedResponse
+    {
+        abort_if($message->attachment_path === null || $message->isDeleted(), 404);
+
+        return Storage::disk('local')->response($message->attachment_path);
     }
 }

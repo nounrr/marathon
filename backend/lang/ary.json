@@ -92,5 +92,13 @@
   "push.volunteer_certificate.title": "الشهادة ديالك واجدة",
   "push.volunteer_certificate.body": "شكرا! تيليشارجي شهادة التطوع من التطبيق.",
   "mail.volunteer_certificate.subject": "شهادة التطوع ديالك",
-  "mail.volunteer_certificate.line": "شكرا على المجهود ديالك: :hours ساعة ديال التطوع. الشهادة كاينة مع هاد الإيميل."
+  "mail.volunteer_certificate.line": "شكرا على المجهود ديالك: :hours ساعة ديال التطوع. الشهادة كاينة مع هاد الإيميل.",
+  "chat.cannot_write": "ما تقدرش تكتب في هاد الصالون.",
+  "chat.urgent_group_only": "الميساج المستعجل كيتصيفط غير في صالون المجموعة.",
+  "push.chat_message.title": ":group",
+  "push.chat_message.body": ":name: :text",
+  "push.chat_urgent.title": "مستعجل — :group",
+  "push.chat_urgent.body": ":name: :text",
+  "push.bib_pickup.title": "غدا تاخد الدوسار",
+  "push.bib_pickup.body": "وري الكود QR ديال الدوسار من التطبيق."
 }

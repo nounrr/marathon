@@ -92,5 +92,13 @@
   "push.volunteer_certificate.title": "شهادتك جاهزة",
   "push.volunteer_certificate.body": "شكرًا لك! حمّل شهادة التطوع من التطبيق.",
   "mail.volunteer_certificate.subject": "شهادة التطوع",
-  "mail.volunteer_certificate.line": "شكرًا على التزامك: :hours ساعة من التطوع. تجد شهادتك في المرفقات."
+  "mail.volunteer_certificate.line": "شكرًا على التزامك: :hours ساعة من التطوع. تجد شهادتك في المرفقات.",
+  "chat.cannot_write": "لا يمكنك الكتابة في هذه الغرفة.",
+  "chat.urgent_group_only": "الرسالة العاجلة تُرسل فقط في غرفة مجموعة.",
+  "push.chat_message.title": ":group",
+  "push.chat_message.body": ":name: :text",
+  "push.chat_urgent.title": "عاجل — :group",
+  "push.chat_urgent.body": ":name: :text",
+  "push.bib_pickup.title": "سحب أرقام الصدر غدًا",
+  "push.bib_pickup.body": "أظهر رمز QR الخاص برقم صدرك من التطبيق."
 }

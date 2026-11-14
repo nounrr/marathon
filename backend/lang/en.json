@@ -92,5 +92,13 @@
   "push.volunteer_certificate.title": "Your certificate is ready",
   "push.volunteer_certificate.body": "Thank you! Download your volunteer certificate in the app.",
   "mail.volunteer_certificate.subject": "Your volunteer certificate",
-  "mail.volunteer_certificate.line": "Thank you for your commitment: :hours hour(s) of volunteering. Your certificate is attached."
+  "mail.volunteer_certificate.line": "Thank you for your commitment: :hours hour(s) of volunteering. Your certificate is attached.",
+  "chat.cannot_write": "You cannot write in this channel.",
+  "chat.urgent_group_only": "An urgent message can only be sent in a group channel.",
+  "push.chat_message.title": ":group",
+  "push.chat_message.body": ":name: :text",
+  "push.chat_urgent.title": "Urgent — :group",
+  "push.chat_urgent.body": ":name: :text",
+  "push.bib_pickup.title": "Bib pickup tomorrow",
+  "push.bib_pickup.body": "Show your bib QR code from the app."
 }

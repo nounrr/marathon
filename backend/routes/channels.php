@@ -1,7 +1,9 @@
 <?php
 
+use App\Models\ChatChannel;
 use App\Models\User;
 use App\Models\VolunteerGroup;
+use App\Services\ChatService;
 use Illuminate\Support\Facades\Broadcast;
 
 /*
@@ -21,4 +23,11 @@ Broadcast::channel('group.{ulid}', function (User $user, string $ulid): bool {
     $group = VolunteerGroup::where('ulid', $ulid)->first();
 
     return $group !== null && $user->can('view', $group);
+});
+
+// Temps réel d'un salon de chat : seulement les comptes qui ont le droit de le lire.
+Broadcast::channel('chat.{ulid}', function (User $user, string $ulid): bool {
+    $channel = ChatChannel::where('ulid', $ulid)->first();
+
+    return $channel !== null && app(ChatService::class)->canRead($user, $channel);
 });

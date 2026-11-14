@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Api\V1\ChatController;
+use App\Http\Controllers\Api\V1\FeedController;
 use App\Http\Controllers\Api\V1\LeadController;
 use App\Http\Controllers\Api\V1\OrderController;
 use App\Http\Controllers\Api\V1\RaceController;
@@ -45,3 +47,18 @@ Route::patch('/lead/groups/{group}/tasks/{task}', [LeadController::class, 'updat
 Route::delete('/lead/groups/{group}/tasks/{task}', [LeadController::class, 'destroyTask']);
 Route::post('/lead/groups/{group}/checkins', [LeadController::class, 'checkins']);
 Route::get('/lead/groups/{group}/attendance', [LeadController::class, 'attendance']);
+
+// Chat
+Route::get('/chat/channels', [ChatController::class, 'channels']);
+Route::get('/chat/channels/{channel}/messages', [ChatController::class, 'messages']);
+Route::post('/chat/channels/{channel}/messages', [ChatController::class, 'send'])->middleware('throttle:chat');
+Route::post('/chat/channels/{channel}/read', [ChatController::class, 'read']);
+Route::post('/chat/channels/{channel}/mute', [ChatController::class, 'mute']);
+Route::post('/chat/channels/{channel}/block', [ChatController::class, 'blockUser']);
+Route::post('/chat/messages/{message}/pin', [ChatController::class, 'pin']);
+Route::post('/chat/messages/{message}/report', [ChatController::class, 'report']);
+Route::post('/chat/messages/{message}/vote', [ChatController::class, 'vote']);
+Route::delete('/chat/messages/{message}', [ChatController::class, 'destroy']);
+
+// Publications
+Route::post('/posts/{post}/events', [FeedController::class, 'event']);
