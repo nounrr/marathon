@@ -1,9 +1,11 @@
 <?php
 
+use App\Http\Controllers\Api\V1\LeadController;
 use App\Http\Controllers\Api\V1\OrderController;
 use App\Http\Controllers\Api\V1\RaceController;
 use App\Http\Controllers\Api\V1\RegistrationController;
 use App\Http\Controllers\Api\V1\TransferController;
+use App\Http\Controllers\Api\V1\VolunteerController;
 use Illuminate\Support\Facades\Route;
 
 // Inscriptions et paiement
@@ -22,3 +24,24 @@ Route::post('/staff/bibs/scan', [RegistrationController::class, 'scanBib']);
 Route::get('/me/transfers', [TransferController::class, 'incoming']);
 Route::post('/registrations/{registration}/transfer', [TransferController::class, 'store']);
 Route::post('/transfers/{transfer}/accept', [TransferController::class, 'accept']);
+
+// Bénévoles
+Route::get('/volunteer/shifts', [VolunteerController::class, 'shifts']);
+Route::get('/volunteer/profile', [VolunteerController::class, 'showProfile']);
+Route::post('/volunteer/profile', [VolunteerController::class, 'storeProfile']);
+Route::patch('/volunteer/profile', [VolunteerController::class, 'updateProfile']);
+Route::get('/volunteer/group', [VolunteerController::class, 'groups']);
+Route::get('/volunteer/tasks', [VolunteerController::class, 'tasks']);
+Route::patch('/volunteer/tasks/{task}', [VolunteerController::class, 'updateTask']);
+Route::get('/volunteer/qr', [VolunteerController::class, 'qr']);
+Route::post('/volunteer/help', [VolunteerController::class, 'help']);
+Route::get('/volunteer/certificate', [VolunteerController::class, 'certificate']);
+Route::get('/volunteer/points', [VolunteerController::class, 'points']);
+
+// Responsable de groupe
+Route::get('/lead/groups/{group}/tasks', [LeadController::class, 'tasks']);
+Route::post('/lead/groups/{group}/tasks', [LeadController::class, 'storeTask']);
+Route::patch('/lead/groups/{group}/tasks/{task}', [LeadController::class, 'updateTask']);
+Route::delete('/lead/groups/{group}/tasks/{task}', [LeadController::class, 'destroyTask']);
+Route::post('/lead/groups/{group}/checkins', [LeadController::class, 'checkins']);
+Route::get('/lead/groups/{group}/attendance', [LeadController::class, 'attendance']);

@@ -38,6 +38,14 @@ class Race extends Model
         ];
     }
 
+    protected static function booted(): void
+    {
+        // Chaque course a automatiquement son salon de chat.
+        static::created(function (self $race) {
+            ChatChannel::create(['type' => 'race', 'name' => $race->getTranslations('name'), 'race_id' => $race->id]);
+        });
+    }
+
     /** @return BelongsTo<Edition, $this> */
     public function edition(): BelongsTo
     {

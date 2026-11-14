@@ -88,6 +88,17 @@ class User extends Authenticatable implements FilamentUser
         return $this->hasMany(Participant::class);
     }
 
+    /** @return HasMany<VolunteerProfile, $this> */
+    public function volunteerProfiles(): HasMany
+    {
+        return $this->hasMany(VolunteerProfile::class);
+    }
+
+    public function isChatMuted(): bool
+    {
+        return $this->chat_muted_until !== null && $this->chat_muted_until > now();
+    }
+
     /** @return HasMany<DeviceToken, $this> */
     public function deviceTokens(): HasMany
     {

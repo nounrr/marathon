@@ -21,4 +21,5 @@ Route::get('/payments/fake/{payment}/complete', [PaymentController::class, 'fake
 Route::middleware('signed')->group(function (): void {
     Route::get('/files/certificates/{certificate}', [FileController::class, 'certificate'])->name('files.certificate');
     Route::get('/files/receipts/{order}', [FileController::class, 'receipt'])->name('files.receipt');
+    Route::get('/files/volunteer-certificates/{certificate}', [FileController::class, 'volunteerCertificate'])->name('files.volunteer-certificate');
 });

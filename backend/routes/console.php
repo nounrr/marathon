@@ -1,10 +1,13 @@
 <?php
 
 use App\Enums\RegistrationStatus;
+use App\Models\Edition;
 use App\Models\Race;
 use App\Models\Registration;
+use App\Models\VolunteerProfile;
 use App\Services\Notifier;
 use App\Services\OrderService;
+use App\Services\VolunteerService;
 use App\Services\WaitlistService;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schedule;
@@ -46,6 +49,16 @@ Artisan::command('certificates:remind', function (Notifier $notifier) {
 
     $this->info("$count rappel(s) envoyé(s).");
 })->purpose('Rappels de certificat médical manquant (J-30, J-14, J-7)');
+
+Artisan::command('volunteers:issue-certificates', function (VolunteerService $volunteers) {
+    $edition = Edition::current();
+    $count = 0;
+    VolunteerProfile::where('edition_id', $edition?->id)->where('status', 'assigned')->get()
+        ->each(function ($profile) use ($volunteers, &$count) {
+            $count += $volunteers->issueCertificate($profile) ? 1 : 0;
+        });
+    $this->info("$count attestation(s) générée(s).");
+})->purpose('Après l\'événement : attestations PDF et points des bénévoles');
 
 Schedule::command('orders:release-expired')->everyMinute()->withoutOverlapping();
 Schedule::command('waitlist:process')->everyFiveMinutes()->withoutOverlapping();

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Controllers\Controller;
 use App\Models\MedicalCertificate;
 use App\Models\Order;
+use App\Models\VolunteerCertificate;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -26,5 +27,10 @@ class FileController extends Controller
         abort_if($order->receipt_path === null, 404);
 
         return Storage::disk('local')->response($order->receipt_path, 'recu-'.$order->ulid.'.pdf');
+    }
+
+    public function volunteerCertificate(VolunteerCertificate $certificate): StreamedResponse
+    {
+        return Storage::disk('local')->response($certificate->file_path, 'attestation-benevole.pdf');
     }
 }
