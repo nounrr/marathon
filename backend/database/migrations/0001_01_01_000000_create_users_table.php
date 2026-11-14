@@ -25,6 +25,8 @@ return new class extends Migration
             $table->string('avatar')->nullable();
             $table->json('notification_prefs')->nullable();
             $table->boolean('is_active')->default(true);
+            $table->timestamp('terms_accepted_at')->nullable();
+            $table->timestamp('chat_muted_until')->nullable();
             $table->rememberToken();
             $table->timestamps();
             $table->softDeletes();

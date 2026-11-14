@@ -14,9 +14,7 @@ class RoleSeeder extends Seeder
         app(PermissionRegistrar::class)->forgetCachedPermissions();
 
         foreach (RoleEnum::values() as $name) {
-            foreach (['web', 'sanctum'] as $guard) {
-                Role::findOrCreate($name, $guard);
-            }
+            Role::findOrCreate($name, 'web');
         }
     }
 }

@@ -1,0 +1,15 @@
+{
+  "app.name": "Two Seas Race",
+  "app.ping": "The Two Seas Race API is up.",
+  "app.account_disabled": "This account is disabled.",
+  "app.phone_missing": "Add a phone number first.",
+  "app.otp_sent": "A code has been sent.",
+  "app.otp_invalid": "This code is wrong or has expired.",
+  "app.password_reset": "Your password has been changed.",
+  "auth.failed": "Wrong email or password.",
+  "auth.password": "The password is incorrect.",
+  "mail.signature": "The Two Seas Race team",
+  "mail.otp.subject": "Your verification code",
+  "mail.otp.line": "Your code is :code. It is valid for :minutes minutes.",
+  "mail.otp.footer": "If you did not ask for this, ignore this email."
+}

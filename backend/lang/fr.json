@@ -1,0 +1,14 @@
+{
+  "app.name": "Course des Deux Mers",
+  "app.account_disabled": "Ce compte est désactivé.",
+  "app.phone_missing": "Ajoutez d'abord un numéro de téléphone.",
+  "app.otp_sent": "Un code vient d'être envoyé.",
+  "app.otp_invalid": "Ce code est incorrect ou expiré.",
+  "app.password_reset": "Votre mot de passe a été changé.",
+  "auth.failed": "Email ou mot de passe incorrect.",
+  "auth.password": "Le mot de passe est incorrect.",
+  "mail.signature": "L'équipe de la Course des Deux Mers",
+  "mail.otp.subject": "Votre code de vérification",
+  "mail.otp.line": "Votre code est :code. Il est valable :minutes minutes.",
+  "mail.otp.footer": "Si vous n'avez rien demandé, ignorez cet email."
+}

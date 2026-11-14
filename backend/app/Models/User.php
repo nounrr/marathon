@@ -3,25 +3,26 @@
 namespace App\Models;
 
 use App\Enums\Role;
+use App\Models\Concerns\HasPublicUlid;
 use Database\Factories\UserFactory;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Panel;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
-use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
 
-#[Fillable(['name', 'email', 'phone', 'password', 'locale', 'country', 'avatar', 'notification_prefs', 'is_active'])]
+#[Fillable(['name', 'email', 'phone', 'password', 'locale', 'country', 'avatar', 'notification_prefs', 'is_active', 'terms_accepted_at'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable implements FilamentUser
 {
     /** @use HasFactory<UserFactory> */
-    use HasApiTokens, HasFactory, HasRoles, HasUlids, Notifiable, SoftDeletes;
+    use HasApiTokens, HasFactory, HasPublicUlid, HasRoles, Notifiable, SoftDeletes;
 
     /**
      * @var array<string, mixed>
@@ -30,21 +31,6 @@ class User extends Authenticatable implements FilamentUser
         'locale' => 'fr',
         'is_active' => true,
     ];
-
-    /**
-     * L'identifiant public est un ULID ; la clé primaire reste un entier interne.
-     *
-     * @return list<string>
-     */
-    public function uniqueIds(): array
-    {
-        return ['ulid'];
-    }
-
-    public function getRouteKeyName(): string
-    {
-        return 'ulid';
-    }
 
     /**
      * @return array<string, string>
@@ -57,6 +43,8 @@ class User extends Authenticatable implements FilamentUser
             'password' => 'hashed',
             'notification_prefs' => 'array',
             'is_active' => 'boolean',
+            'terms_accepted_at' => 'datetime',
+            'chat_muted_until' => 'datetime',
         ];
     }
 
@@ -74,5 +62,35 @@ class User extends Authenticatable implements FilamentUser
     public function preferredLocale(): string
     {
         return $this->locale ?: config('deuxmers.default_locale');
+    }
+
+    /**
+     * Réglages de notifications. Les annonces urgentes ne se désactivent pas.
+     *
+     * @return array{marketing: bool, chat: bool, reminders: bool}
+     */
+    public function notificationPrefs(): array
+    {
+        return array_merge(
+            ['marketing' => true, 'chat' => true, 'reminders' => true],
+            array_map('boolval', $this->notification_prefs ?? []),
+        );
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->hasAnyRole(Role::panelRoles());
+    }
+
+    /** @return HasMany<Participant, $this> */
+    public function participants(): HasMany
+    {
+        return $this->hasMany(Participant::class);
+    }
+
+    /** @return HasMany<DeviceToken, $this> */
+    public function deviceTokens(): HasMany
+    {
+        return $this->hasMany(DeviceToken::class);
     }
 }

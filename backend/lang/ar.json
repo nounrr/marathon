@@ -1,0 +1,15 @@
+{
+  "app.name": "سباق البحرين",
+  "app.ping": "واجهة سباق البحرين تعمل.",
+  "app.account_disabled": "هذا الحساب معطّل.",
+  "app.phone_missing": "أضف رقم الهاتف أولًا.",
+  "app.otp_sent": "تم إرسال الرمز.",
+  "app.otp_invalid": "الرمز غير صحيح أو منتهي الصلاحية.",
+  "app.password_reset": "تم تغيير كلمة المرور.",
+  "auth.failed": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+  "auth.password": "كلمة المرور غير صحيحة.",
+  "mail.signature": "فريق سباق البحرين",
+  "mail.otp.subject": "رمز التحقق",
+  "mail.otp.line": "رمزك هو :code. صالح لمدة :minutes دقائق.",
+  "mail.otp.footer": "إذا لم تطلب هذا الرمز، تجاهل هذه الرسالة."
+}

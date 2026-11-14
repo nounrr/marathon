@@ -1,0 +1,15 @@
+{
+  "app.name": "Carrera de los Dos Mares",
+  "app.ping": "La API de la Carrera de los Dos Mares está en línea.",
+  "app.account_disabled": "Esta cuenta está desactivada.",
+  "app.phone_missing": "Añade primero un número de teléfono.",
+  "app.otp_sent": "Se ha enviado un código.",
+  "app.otp_invalid": "El código es incorrecto o ha caducado.",
+  "app.password_reset": "Tu contraseña se ha cambiado.",
+  "auth.failed": "Correo o contraseña incorrectos.",
+  "auth.password": "La contraseña es incorrecta.",
+  "mail.signature": "El equipo de la Carrera de los Dos Mares",
+  "mail.otp.subject": "Tu código de verificación",
+  "mail.otp.line": "Tu código es :code. Es válido durante :minutes minutos.",
+  "mail.otp.footer": "Si no lo has pedido, ignora este correo."
+}
