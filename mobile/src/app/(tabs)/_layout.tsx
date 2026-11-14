@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
 import type { ComponentProps } from 'react';
+import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -11,12 +12,27 @@ import { arabicFont, colors } from '@/theme';
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
 const TABS = [
-  { name: 'index', label: 'tabs.home', icon: 'home-outline' },
-  { name: 'races', label: 'tabs.races', icon: 'flag-outline' },
-  { name: 'community', label: 'tabs.community', icon: 'chatbubbles-outline' },
-  { name: 'volunteer', label: 'tabs.volunteer', icon: 'hand-left-outline' },
-  { name: 'profile', label: 'tabs.profile', icon: 'person-outline' },
-] as const satisfies readonly { name: string; label: string; icon: IconName }[];
+  { name: 'index', label: 'tabs.home', icon: 'home-outline', iconFocused: 'home' },
+  { name: 'races', label: 'tabs.races', icon: 'flag-outline', iconFocused: 'flag' },
+  {
+    name: 'community',
+    label: 'tabs.community',
+    icon: 'chatbubbles-outline',
+    iconFocused: 'chatbubbles',
+  },
+  {
+    name: 'volunteer',
+    label: 'tabs.volunteer',
+    icon: 'hand-left-outline',
+    iconFocused: 'hand-left',
+  },
+  { name: 'profile', label: 'tabs.profile', icon: 'person-outline', iconFocused: 'person' },
+] as const satisfies readonly {
+  name: string;
+  label: string;
+  icon: IconName;
+  iconFocused: IconName;
+}[];
 
 export default function TabsLayout() {
   const { t } = useTranslation();
@@ -32,8 +48,9 @@ export default function TabsLayout() {
         tabBarStyle: {
           backgroundColor: colors.surface,
           borderTopColor: colors.border,
+          paddingTop: 6,
           // La police arabe est plus haute : on agrandit la barre pour ne pas couper les libellés.
-          height: (rtl ? 66 : 56) + insets.bottom,
+          height: (rtl ? 72 : 64) + insets.bottom,
         },
         tabBarLabelStyle: rtl
           ? { fontFamily: arabicFont.regular, fontSize: 11, lineHeight: 20 }
@@ -46,12 +63,14 @@ export default function TabsLayout() {
           name={tab.name}
           options={{
             title: t(tab.label),
-            tabBarIcon: ({ color, size }) => (
-              <Ionicons
-                name={tab.icon}
-                size={size}
-                color={typeof color === 'string' ? color : undefined}
-              />
+            tabBarIcon: ({ focused }) => (
+              <View style={[styles.icon, focused && styles.iconFocused]}>
+                <Ionicons
+                  name={focused ? tab.iconFocused : tab.icon}
+                  size={22}
+                  color={focused ? colors.action : colors.textMuted}
+                />
+              </View>
             ),
           }}
         />
@@ -59,3 +78,14 @@ export default function TabsLayout() {
     </Tabs>
   );
 }
+
+const styles = StyleSheet.create({
+  icon: {
+    width: 52,
+    height: 30,
+    borderRadius: 15,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  iconFocused: { backgroundColor: 'rgba(228, 87, 46, 0.12)' },
+});

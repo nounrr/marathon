@@ -7,9 +7,10 @@ export default function CommunityScreen() {
 
   return (
     <ComingSoon
-      icon="chatbubbles-outline"
+      icon="chatbubbles"
       title={t('community.title')}
-      body={t('community.body')}
+      subtitle={t('community.subtitle')}
+      features={t('community.features', { returnObjects: true })}
     />
   );
 }

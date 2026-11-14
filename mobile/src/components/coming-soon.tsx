@@ -5,56 +5,64 @@ import { useTranslation } from 'react-i18next';
 
 import { AppText } from '@/components/ui/app-text';
 import { Card } from '@/components/ui/card';
+import { PageHeader } from '@/components/ui/page-header';
 import { Screen } from '@/components/ui/screen';
 import { colors, radius, spacing } from '@/theme';
 
 type Props = {
   icon: ComponentProps<typeof Ionicons>['name'];
   title: string;
-  body: string;
+  subtitle: string;
+  features: readonly string[];
 };
 
 /** Écran d'attente pour un module livré dans une étape suivante. */
-export function ComingSoon({ icon, title, body }: Props) {
+export function ComingSoon({ icon, title, subtitle, features }: Props) {
   const { t } = useTranslation();
 
   return (
-    <Screen>
-      <AppText variant="title" accessibilityRole="header">
-        {title}
-      </AppText>
+    <Screen header={<PageHeader title={title} subtitle={subtitle} icon={icon} />}>
       <Card style={styles.card}>
-        <View style={styles.icon}>
-          <Ionicons name={icon} size={32} color={colors.accent} />
-        </View>
         <View style={styles.badge}>
-          <AppText variant="caption" color={colors.primary}>
+          <Ionicons name="time-outline" size={16} color={colors.primary} />
+          <AppText variant="caption" color={colors.primary} style={styles.badgeLabel}>
             {t('common.comingSoon')}
           </AppText>
         </View>
-        <AppText muted style={styles.body}>
-          {body}
-        </AppText>
+        {features.map((feature) => (
+          <View key={feature} style={styles.row}>
+            <View style={styles.check}>
+              <Ionicons name="checkmark" size={16} color={colors.accent} />
+            </View>
+            <AppText style={styles.feature}>{feature}</AppText>
+          </View>
+        ))}
       </Card>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  card: { alignItems: 'center', paddingVertical: spacing.xl, gap: spacing.md },
-  icon: {
-    width: 64,
-    height: 64,
-    borderRadius: radius.pill,
-    backgroundColor: colors.background,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  card: { padding: spacing.lg, gap: spacing.md },
   badge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+    gap: spacing.xs,
     backgroundColor: colors.highlight,
     borderRadius: radius.pill,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.xs,
   },
-  body: { textAlign: 'center' },
+  badgeLabel: { fontWeight: '700' },
+  row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  check: {
+    width: 32,
+    height: 32,
+    borderRadius: radius.pill,
+    backgroundColor: 'rgba(19, 163, 168, 0.12)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  feature: { flex: 1 },
 });

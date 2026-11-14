@@ -26,8 +26,8 @@ export function LanguagePicker({ value, onChange }: Props) {
           >
             <AppText variant="subtitle">{LOCALE_NAMES[locale]}</AppText>
             <Ionicons
-              name={selected ? 'radio-button-on' : 'radio-button-off'}
-              size={22}
+              name={selected ? 'checkmark-circle' : 'ellipse-outline'}
+              size={24}
               color={selected ? colors.accent : colors.textMuted}
             />
           </Pressable>
@@ -46,8 +46,8 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: spacing.md,
     borderRadius: radius.md,
-    borderWidth: 1,
+    borderWidth: 1.5,
     borderColor: colors.border,
   },
-  selected: { borderColor: colors.accent, borderWidth: 2 },
+  selected: { borderColor: colors.accent, backgroundColor: 'rgba(19, 163, 168, 0.08)' },
 });

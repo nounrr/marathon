@@ -1,34 +1,36 @@
 import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { colors, spacing } from '@/theme';
 
 type Props = {
+  /** En-tête pleine largeur (PageHeader), affiché au-dessus du contenu. */
+  header?: ReactNode;
   children: ReactNode;
-  scroll?: boolean;
 };
 
-/** Fond sable, marges de sécurité et largeur maximale pour les tablettes. */
-export function Screen({ children, scroll = true }: Props) {
-  const content = <View style={styles.content}>{children}</View>;
-
+/** Fond sable, en-tête pleine largeur et contenu limité en largeur pour les tablettes. */
+export function Screen({ header, children }: Props) {
   return (
-    <SafeAreaView style={styles.safe} edges={['top']}>
-      {scroll ? <ScrollView contentContainerStyle={styles.scroll}>{content}</ScrollView> : content}
-    </SafeAreaView>
+    <ScrollView
+      style={styles.root}
+      contentContainerStyle={styles.scroll}
+      showsVerticalScrollIndicator={false}
+    >
+      {header}
+      <View style={styles.content}>{children}</View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: colors.background },
-  scroll: { flexGrow: 1 },
+  root: { flex: 1, backgroundColor: colors.background },
+  scroll: { flexGrow: 1, paddingBottom: spacing.xl },
   content: {
-    flex: 1,
     width: '100%',
     maxWidth: 640,
     alignSelf: 'center',
-    padding: spacing.md,
+    paddingHorizontal: spacing.md,
     gap: spacing.md,
   },
 });

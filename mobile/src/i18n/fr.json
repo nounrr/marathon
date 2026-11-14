@@ -20,19 +20,46 @@
     "serverChecking": "Vérification de la connexion…",
     "serverOnline": "Connecté au serveur",
     "serverOffline": "Serveur injoignable",
-    "discover": "Découvrir les courses"
+    "location": "Tanger · Maroc",
+    "racesTitle": "Les épreuves",
+    "quickTitle": "Accès rapide",
+    "actionRegister": "S'inscrire à une course",
+    "actionVolunteer": "Devenir bénévole",
+    "actionCommunity": "Rejoindre la communauté",
+    "adults": "Adultes",
+    "kids": "Enfants",
+    "raceHalf": "Semi-marathon",
+    "raceTenK": "Pour tous",
+    "raceKids": "Course enfants",
+    "km": "km",
+    "m": "m"
   },
   "races": {
     "title": "Courses",
-    "body": "Les courses, les prix et les inscriptions arrivent dans une prochaine version."
+    "subtitle": "Quatre épreuves entre deux mers",
+    "features": [
+      "Inscription en quelques minutes, pour vous et vos enfants",
+      "Paiement en ligne sécurisé",
+      "Dossard numérique avec QR code"
+    ]
   },
   "community": {
     "title": "Communauté",
-    "body": "Les actualités et le chat arrivent dans une prochaine version."
+    "subtitle": "Vivez la course ensemble",
+    "features": [
+      "Actualités et annonces officielles",
+      "Salons de discussion par course",
+      "Notifications pour ne rien manquer"
+    ]
   },
   "volunteer": {
     "title": "Bénévoles",
-    "body": "La candidature bénévole et votre groupe arrivent dans une prochaine version."
+    "subtitle": "Faites partie de l'équipe",
+    "features": [
+      "Candidature simple, selon vos disponibilités",
+      "Votre groupe, votre responsable et vos tâches",
+      "Attestation de bénévolat après la course"
+    ]
   },
   "profile": {
     "title": "Profil",
@@ -40,7 +67,8 @@
     "languageHint": "Choisissez la langue de l'application.",
     "restartNotice": "L'application redémarre pour changer le sens de lecture.",
     "about": "À propos",
-    "version": "Version {{version}}"
+    "version": "Version {{version}}",
+    "subtitle": "Vos réglages"
   },
   "errors": {
     "network": "Pas de connexion. Vérifiez votre réseau.",

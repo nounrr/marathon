@@ -20,19 +20,46 @@
     "serverChecking": "Checking the connection…",
     "serverOnline": "Connected to the server",
     "serverOffline": "Server unreachable",
-    "discover": "See the races"
+    "location": "Tangier · Morocco",
+    "racesTitle": "The races",
+    "quickTitle": "Quick access",
+    "actionRegister": "Sign up for a race",
+    "actionVolunteer": "Become a volunteer",
+    "actionCommunity": "Join the community",
+    "adults": "Adults",
+    "kids": "Kids",
+    "raceHalf": "Half marathon",
+    "raceTenK": "Fun run",
+    "raceKids": "Kids race",
+    "km": "km",
+    "m": "m"
   },
   "races": {
     "title": "Races",
-    "body": "Races, prices and registration are coming in a future version."
+    "subtitle": "Four races between two seas",
+    "features": [
+      "Sign up in minutes, for you and your children",
+      "Secure online payment",
+      "Digital bib with QR code"
+    ]
   },
   "community": {
     "title": "Community",
-    "body": "News and chat are coming in a future version."
+    "subtitle": "Live the race together",
+    "features": [
+      "Official news and announcements",
+      "Chat rooms for each race",
+      "Notifications so you miss nothing"
+    ]
   },
   "volunteer": {
     "title": "Volunteers",
-    "body": "Volunteer applications and your group are coming in a future version."
+    "subtitle": "Be part of the team",
+    "features": [
+      "Simple application, based on your availability",
+      "Your group, your team lead and your tasks",
+      "Volunteer certificate after the race"
+    ]
   },
   "profile": {
     "title": "Profile",
@@ -40,7 +67,8 @@
     "languageHint": "Choose the app language.",
     "restartNotice": "The app restarts to change the reading direction.",
     "about": "About",
-    "version": "Version {{version}}"
+    "version": "Version {{version}}",
+    "subtitle": "Your settings"
   },
   "errors": {
     "network": "No connection. Check your network.",

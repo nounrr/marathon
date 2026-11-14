@@ -6,6 +6,11 @@ export default function VolunteerScreen() {
   const { t } = useTranslation();
 
   return (
-    <ComingSoon icon="hand-left-outline" title={t('volunteer.title')} body={t('volunteer.body')} />
+    <ComingSoon
+      icon="hand-left"
+      title={t('volunteer.title')}
+      subtitle={t('volunteer.subtitle')}
+      features={t('volunteer.features', { returnObjects: true })}
+    />
   );
 }

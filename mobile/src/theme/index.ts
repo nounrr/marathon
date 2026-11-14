@@ -26,6 +26,15 @@ export const colors = {
   danger: '#B3261E',
 } as const;
 
+/** Dégradés de la charte : de l'Atlantique (bleu) à la Méditerranée (turquoise). */
+export const gradients = {
+  sea: ['#0B2545', '#0E4A6E', '#13A3A8'],
+  atlantic: ['#0B2545', '#163B6B'],
+  mediterranean: ['#0E8388', '#13A3A8'],
+  sunset: ['#E4572E', '#F4A259'],
+  dune: ['#F4A259', '#F7C08A'],
+} as const;
+
 export const spacing = { xs: 4, sm: 8, md: 16, lg: 24, xl: 32 } as const;
 
 export const radius = { sm: 8, md: 14, lg: 22, pill: 999 } as const;

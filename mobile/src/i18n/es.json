@@ -20,19 +20,46 @@
     "serverChecking": "Comprobando la conexión…",
     "serverOnline": "Conectado al servidor",
     "serverOffline": "Servidor no disponible",
-    "discover": "Ver las carreras"
+    "location": "Tánger · Marruecos",
+    "racesTitle": "Las pruebas",
+    "quickTitle": "Acceso rápido",
+    "actionRegister": "Inscribirse en una carrera",
+    "actionVolunteer": "Ser voluntario",
+    "actionCommunity": "Unirse a la comunidad",
+    "adults": "Adultos",
+    "kids": "Niños",
+    "raceHalf": "Media maratón",
+    "raceTenK": "Popular",
+    "raceKids": "Carrera infantil",
+    "km": "km",
+    "m": "m"
   },
   "races": {
     "title": "Carreras",
-    "body": "Las carreras, los precios y las inscripciones llegarán en una próxima versión."
+    "subtitle": "Cuatro pruebas entre dos mares",
+    "features": [
+      "Inscripción en pocos minutos, para ti y tus hijos",
+      "Pago en línea seguro",
+      "Dorsal digital con código QR"
+    ]
   },
   "community": {
     "title": "Comunidad",
-    "body": "Las noticias y el chat llegarán en una próxima versión."
+    "subtitle": "Vive la carrera en compañía",
+    "features": [
+      "Noticias y anuncios oficiales",
+      "Salas de chat por carrera",
+      "Notificaciones para no perderte nada"
+    ]
   },
   "volunteer": {
     "title": "Voluntarios",
-    "body": "La solicitud de voluntariado y tu grupo llegarán en una próxima versión."
+    "subtitle": "Forma parte del equipo",
+    "features": [
+      "Solicitud sencilla, según tu disponibilidad",
+      "Tu grupo, tu responsable y tus tareas",
+      "Certificado de voluntariado tras la carrera"
+    ]
   },
   "profile": {
     "title": "Perfil",
@@ -40,7 +67,8 @@
     "languageHint": "Elige el idioma de la aplicación.",
     "restartNotice": "La aplicación se reinicia para cambiar el sentido de lectura.",
     "about": "Acerca de",
-    "version": "Versión {{version}}"
+    "version": "Versión {{version}}",
+    "subtitle": "Tus ajustes"
   },
   "errors": {
     "network": "Sin conexión. Comprueba tu red.",
