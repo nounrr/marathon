@@ -1,0 +1,50 @@
+{
+  "common": {
+    "appName": "Course des Deux Mers",
+    "tagline": "Tanger, entre Atlantique et Méditerranée",
+    "comingSoon": "Bientôt disponible",
+    "retry": "Réessayer",
+    "loading": "Chargement…"
+  },
+  "tabs": {
+    "home": "Accueil",
+    "races": "Courses",
+    "community": "Communauté",
+    "volunteer": "Bénévoles",
+    "profile": "Profil"
+  },
+  "home": {
+    "welcome": "Bienvenue",
+    "intro": "L'application officielle de la Course des Deux Mers : semi-marathon, 10 km et courses enfants.",
+    "serverStatus": "État du serveur",
+    "serverChecking": "Vérification de la connexion…",
+    "serverOnline": "Connecté au serveur",
+    "serverOffline": "Serveur injoignable",
+    "discover": "Découvrir les courses"
+  },
+  "races": {
+    "title": "Courses",
+    "body": "Les courses, les prix et les inscriptions arrivent dans une prochaine version."
+  },
+  "community": {
+    "title": "Communauté",
+    "body": "Les actualités et le chat arrivent dans une prochaine version."
+  },
+  "volunteer": {
+    "title": "Bénévoles",
+    "body": "La candidature bénévole et votre groupe arrivent dans une prochaine version."
+  },
+  "profile": {
+    "title": "Profil",
+    "language": "Langue",
+    "languageHint": "Choisissez la langue de l'application.",
+    "restartNotice": "L'application redémarre pour changer le sens de lecture.",
+    "about": "À propos",
+    "version": "Version {{version}}"
+  },
+  "errors": {
+    "network": "Pas de connexion. Vérifiez votre réseau.",
+    "server": "Une erreur est survenue. Réessayez plus tard.",
+    "unauthorized": "Votre session a expiré. Reconnectez-vous."
+  }
+}

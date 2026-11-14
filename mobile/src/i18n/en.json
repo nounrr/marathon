@@ -1,0 +1,50 @@
+{
+  "common": {
+    "appName": "Two Seas Race",
+    "tagline": "Tangier, between the Atlantic and the Mediterranean",
+    "comingSoon": "Coming soon",
+    "retry": "Try again",
+    "loading": "Loading…"
+  },
+  "tabs": {
+    "home": "Home",
+    "races": "Races",
+    "community": "Community",
+    "volunteer": "Volunteers",
+    "profile": "Profile"
+  },
+  "home": {
+    "welcome": "Welcome",
+    "intro": "The official Two Seas Race app: half marathon, 10K and kids races.",
+    "serverStatus": "Server status",
+    "serverChecking": "Checking the connection…",
+    "serverOnline": "Connected to the server",
+    "serverOffline": "Server unreachable",
+    "discover": "See the races"
+  },
+  "races": {
+    "title": "Races",
+    "body": "Races, prices and registration are coming in a future version."
+  },
+  "community": {
+    "title": "Community",
+    "body": "News and chat are coming in a future version."
+  },
+  "volunteer": {
+    "title": "Volunteers",
+    "body": "Volunteer applications and your group are coming in a future version."
+  },
+  "profile": {
+    "title": "Profile",
+    "language": "Language",
+    "languageHint": "Choose the app language.",
+    "restartNotice": "The app restarts to change the reading direction.",
+    "about": "About",
+    "version": "Version {{version}}"
+  },
+  "errors": {
+    "network": "No connection. Check your network.",
+    "server": "Something went wrong. Try again later.",
+    "unauthorized": "Your session has expired. Sign in again."
+  }
+}

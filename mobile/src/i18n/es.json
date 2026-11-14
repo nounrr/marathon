@@ -1,0 +1,50 @@
+{
+  "common": {
+    "appName": "Carrera de los Dos Mares",
+    "tagline": "Tánger, entre el Atlántico y el Mediterráneo",
+    "comingSoon": "Próximamente",
+    "retry": "Reintentar",
+    "loading": "Cargando…"
+  },
+  "tabs": {
+    "home": "Inicio",
+    "races": "Carreras",
+    "community": "Comunidad",
+    "volunteer": "Voluntarios",
+    "profile": "Perfil"
+  },
+  "home": {
+    "welcome": "Bienvenido",
+    "intro": "La aplicación oficial de la Carrera de los Dos Mares: media maratón, 10 km y carreras infantiles.",
+    "serverStatus": "Estado del servidor",
+    "serverChecking": "Comprobando la conexión…",
+    "serverOnline": "Conectado al servidor",
+    "serverOffline": "Servidor no disponible",
+    "discover": "Ver las carreras"
+  },
+  "races": {
+    "title": "Carreras",
+    "body": "Las carreras, los precios y las inscripciones llegarán en una próxima versión."
+  },
+  "community": {
+    "title": "Comunidad",
+    "body": "Las noticias y el chat llegarán en una próxima versión."
+  },
+  "volunteer": {
+    "title": "Voluntarios",
+    "body": "La solicitud de voluntariado y tu grupo llegarán en una próxima versión."
+  },
+  "profile": {
+    "title": "Perfil",
+    "language": "Idioma",
+    "languageHint": "Elige el idioma de la aplicación.",
+    "restartNotice": "La aplicación se reinicia para cambiar el sentido de lectura.",
+    "about": "Acerca de",
+    "version": "Versión {{version}}"
+  },
+  "errors": {
+    "network": "Sin conexión. Comprueba tu red.",
+    "server": "Se ha producido un error. Inténtalo más tarde.",
+    "unauthorized": "Tu sesión ha caducado. Vuelve a iniciar sesión."
+  }
+}
