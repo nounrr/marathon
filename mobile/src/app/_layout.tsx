@@ -10,13 +10,14 @@ import { Stack, useRouter } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { Platform } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 
 import { useMe } from '@/api/auth';
 import { queryClient } from '@/api/query-client';
 import { registerForPush, routeForNotification } from '@/lib/push';
 import { disconnectRealtime } from '@/lib/realtime';
 import { useAuth } from '@/stores/auth';
+import { isRtlLocale } from '@/i18n/locales';
 import { useScanQueue } from '@/stores/scan-queue';
 import { useSettings } from '@/stores/settings';
 import { colors } from '@/theme';
@@ -59,6 +60,7 @@ function Session() {
 
 export default function RootLayout() {
   const ready = useSettings((state) => state.ready);
+  const locale = useSettings((state) => state.locale);
   const restored = useAuth((state) => state.restored);
   const [fontsLoaded, fontError] = useFonts({
     IBMPlexSansArabic_400Regular,
@@ -87,12 +89,25 @@ export default function RootLayout() {
     <QueryClientProvider client={queryClient}>
       <StatusBar style="light" />
       <Session />
-      <Stack
-        screenOptions={{
-          headerShown: false,
-          contentStyle: { backgroundColor: colors.background },
-        }}
-      />
+      {/* Sur le web, « dir » et « lang » donnent le sens de lecture à react-native-web
+          (sur iOS et Android, c'est I18nManager.forceRTL qui s'en charge). */}
+      <View
+        style={styles.root}
+        {...(Platform.OS === 'web'
+          ? { dir: isRtlLocale(locale) ? 'rtl' : 'ltr', lang: locale === 'ary' ? 'ar-MA' : locale }
+          : {})}
+      >
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            contentStyle: { backgroundColor: colors.background },
+          }}
+        />
+      </View>
     </QueryClientProvider>
   );
 }
+
+const styles = StyleSheet.create({
+  root: { flex: 1 },
+});

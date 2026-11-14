@@ -74,7 +74,9 @@ export default function HomeScreen() {
       header={
         <PageHeader
           large
-          eyebrow={user ? `${t('home.welcome')}, ${user.name.split(' ')[0]}` : t('home.welcome')}
+          eyebrow={
+            user ? t('home.welcomeName', { name: user.name.split(' ')[0] }) : t('home.welcome')
+          }
           title={t('common.appName')}
           subtitle={t('common.tagline')}
         >

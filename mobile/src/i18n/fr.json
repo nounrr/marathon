@@ -44,7 +44,8 @@
     "raceTenK": "Pour tous",
     "raceKids": "Course enfants",
     "km": "km",
-    "m": "m"
+    "m": "m",
+    "welcomeName": "Bienvenue, {{name}}"
   },
   "races": {
     "title": "Courses",

@@ -11,7 +11,8 @@
       "icon": "./assets/expo.icon",
       "infoPlist": {
         "CFBundleAllowMixedLocalizations": true
-      }
+      },
+      "bundleIdentifier": "ma.tangermarathon.deuxmers"
     },
     "android": {
       "adaptiveIcon": {
@@ -20,7 +21,8 @@
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "ma.tangermarathon.deuxmers"
     },
     "web": {
       "output": "single",
@@ -39,7 +41,40 @@
       ],
       "expo-localization",
       "expo-secure-store",
-      "expo-font"
+      "expo-font",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "La caméra sert à scanner les QR codes de pointage et à photographier le certificat médical.",
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "L'accès aux photos sert à envoyer le certificat médical et des photos dans le chat.",
+          "cameraPermission": "La caméra sert à photographier le certificat médical."
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Le micro sert à enregistrer des messages vocaux dans le chat."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Votre position est envoyée à votre responsable seulement quand vous utilisez le bouton « Besoin d'aide »."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#E4572E"
+        }
+      ],
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true,

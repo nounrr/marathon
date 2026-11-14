@@ -44,7 +44,8 @@
     "raceTenK": "Fun run",
     "raceKids": "Kids race",
     "km": "km",
-    "m": "m"
+    "m": "m",
+    "welcomeName": "Welcome, {{name}}"
   },
   "races": {
     "title": "Races",

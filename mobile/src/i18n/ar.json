@@ -44,7 +44,8 @@
     "raceTenK": "للجميع",
     "raceKids": "سباق الأطفال",
     "km": "كلم",
-    "m": "م"
+    "m": "م",
+    "welcomeName": "مرحبًا {{name}}"
   },
   "races": {
     "title": "السباقات",

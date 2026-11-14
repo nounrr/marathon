@@ -44,7 +44,8 @@
     "raceTenK": "Popular",
     "raceKids": "Carrera infantil",
     "km": "km",
-    "m": "m"
+    "m": "m",
+    "welcomeName": "Hola, {{name}}"
   },
   "races": {
     "title": "Carreras",

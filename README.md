@@ -4,7 +4,7 @@ Application officielle de la Course des Deux Mers (Fondation Marathon Internatio
 semi-marathon, 10 km et courses enfants.
 
 Le projet suit le [cahier des charges](docs/cahier-des-charges.md). Il avance en 9 étapes
-(section 14). **État actuel : étape 1 (Socle) terminée.**
+(section 14). **État actuel : les 9 étapes de la V1 sont développées** ; restent les points listés dans « Ce qui reste à faire ».
 
 | Dossier | Contenu |
 | --- | --- |
@@ -38,6 +38,27 @@ docker run --rm -v "$(pwd):/var/www/html" -w /var/www/html laravelsail/php83-com
 
 ```bash
 ./vendor/bin/sail artisan migrate --seed
+```
+
+Données de démonstration (une édition, 4 courses, 50 coureurs, 30 bénévoles, 4 groupes, salons, 5 publications) :
+
+```bash
+./vendor/bin/sail artisan db:seed --class=DemoSeeder
+```
+
+Comptes de démonstration (mot de passe `DEMO_PASSWORD`, par défaut `password`) : `admin@demo.test` (super admin),
+`coureur1@demo.test` à `coureur50@demo.test` (les 10 premiers ont un enfant inscrit), `benevole1@demo.test` à
+`benevole30@demo.test` (`benevole1` à `benevole4` sont responsables de groupe).
+
+Tâches planifiées et files d'attente (réservation de 20 minutes, liste d'attente, rappels, publications programmées,
+notifications push, conservation des données) :
+
+```bash
+./vendor/bin/sail artisan schedule:work
+```
+
+```bash
+./vendor/bin/sail artisan queue:work
 ```
 
 ```bash
@@ -103,10 +124,30 @@ Cinq langues : français (par défaut), arabe, darija (en écriture arabe), angl
 - Aucun secret dans le dépôt : tout est dans `.env` (voir les fichiers `.env.example`).
 - Les identifiants publics sont des ULID (colonne `ulid`) ; les clés primaires entières restent internes.
 
-## Points en attente
+## Ce que contient la V1
+
+| Module | Backend (API + panneau `/admin`) | App mobile |
+| --- | --- | --- |
+| Comptes | Inscription, connexion, code à 6 chiffres, mot de passe oublié, profil, suppression anonymisée | Connexion, création de compte, vérification, mon compte, moi et mes enfants |
+| Courses | Éditions, courses, prix par période, codes promo, panier avec réservation de 20 min, liste d'attente (48 h) | Liste des courses, inscription en 5 étapes |
+| Paiement | `PaymentGateway` : CMI (hash ver3, callback idempotent) et faux paiement ; espèces et remboursements journalisés ; reçu PDF | Paiement dans le navigateur intégré, retour par lien profond |
+| Dossard | Certificat médical (stockage privé, URL signées 10 min), dossards par plages, sas, QR code chiffré, retrait des kits, transfert | Mon dossard (hors ligne), envoi du certificat, transfert, scan au retrait |
+| Bénévoles | Candidature, créneaux, groupes, responsables, suggestions, tâches, pointage par lots, alerte, attestations PDF, points | Candidature, mon groupe, tâches, QR code, scan hors ligne, présences, « Besoin d'aide » |
+| Chat | Salons par type, droits calculés côté serveur, Reverb, photos, vocaux, sondages, épinglé, urgent, modération | Liste des salons, conversation en direct |
+| Publications | Actualités, annonces urgentes, pubs sponsors, ciblage, programmation, push Expo par lots de 100, statistiques CSV | Fil d'accueil, bandeau d'annonce urgente, cartes et bannières sponsors |
+
+## Ce qui reste à faire
 
 - **Larastan** (analyse statique, niveau 6) n'est pas encore installé : son téléchargement était bloqué
   dans l'environnement où le socle a été créé. À ajouter avec
   `composer require --dev larastan/larastan`, puis une étape `phpstan` dans la CI.
-- **Builds EAS** : l'identifiant d'application (`ios.bundleIdentifier`, `android.package`) et le projet
-  EAS dépendent des comptes développeur de la Fondation (étape 9).
+- **CMI** : l'implémentation suit la documentation publique de CMI (hash « ver3 »). Elle doit être validée avec
+  le contrat commerçant et les identifiants de test de la Fondation. Les remboursements CMI se font dans le
+  back-office CMI puis sont marqués comme faits dans le panneau.
+- **Builds EAS** : l'identifiant `ma.tangermarathon.deuxmers` est provisoire ; le projet EAS, les comptes Apple
+  et Google Play et le `projectId` des notifications push dépendent des comptes de la Fondation.
+- **Tests sur téléphone** : l'app a été vérifiée sur sa version web (français et arabe). Le scan par caméra,
+  les messages vocaux, la position GPS, les notifications push et le passage en droite à gauche après
+  redémarrage doivent être testés sur un vrai iPhone et un vrai Android.
+- **Contenus officiels** : conditions générales, politique de confidentialité, logo et visuels.
+- **SMS** : canal `SmsChannel` vide, prévu pour plus tard.
