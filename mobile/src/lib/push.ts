@@ -1,6 +1,7 @@
 import Constants from 'expo-constants';
 import * as Device from 'expo-device';
 import * as Notifications from 'expo-notifications';
+import { AndroidImportance } from 'expo-notifications';
 import type { Href } from 'expo-router';
 import { Platform } from 'react-native';
 
@@ -26,12 +27,12 @@ export async function registerForPush(): Promise<void> {
     if (Platform.OS === 'android') {
       await Notifications.setNotificationChannelAsync('default', {
         name: 'Notifications',
-        importance: Notifications.AndroidImportance.DEFAULT,
+        importance: AndroidImportance.DEFAULT,
       });
       // Canal prioritaire pour les annonces et messages urgents.
       await Notifications.setNotificationChannelAsync('urgent', {
         name: 'Urgent',
-        importance: Notifications.AndroidImportance.MAX,
+        importance: AndroidImportance.MAX,
         vibrationPattern: [0, 250, 250, 250],
       });
     }

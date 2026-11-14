@@ -69,7 +69,9 @@ export function useRealtime(channel: string | null, handlers: Handlers): void {
   const token = useAuth((state) => state.token);
   const { data: config } = useAppConfig();
   const latest = useRef(handlers);
-  latest.current = handlers;
+  useEffect(() => {
+    latest.current = handlers;
+  });
 
   useEffect(() => {
     if (!channel || !token || !config) return;

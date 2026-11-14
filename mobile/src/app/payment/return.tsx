@@ -32,9 +32,10 @@ export default function PaymentReturnScreen() {
 
   // On laisse 20 secondes au callback de la banque avant de proposer de reprendre le paiement.
   useEffect(() => {
+    if (!waiting) return;
     const timer = setTimeout(() => setWaiting(false), 20_000);
     return () => clearTimeout(timer);
-  }, [order.dataUpdatedAt === 0]);
+  }, [waiting]);
 
   useEffect(() => {
     if (status === 'paid') {

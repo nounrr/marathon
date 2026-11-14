@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Switch, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -35,13 +35,6 @@ export default function AccountScreen() {
   const [password, setPassword] = useState('');
   const [deleting, setDeleting] = useState(false);
   const errors = update.isError ? fieldErrors(update.error) : {};
-
-  useEffect(() => {
-    if (user) {
-      setName(user.name);
-      setPhone(user.phone ?? '');
-    }
-  }, [user]);
 
   if (!user) return null;
 

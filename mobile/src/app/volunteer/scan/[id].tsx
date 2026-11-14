@@ -17,12 +17,7 @@ import { useScanQueue } from '@/stores/scan-queue';
 import { useSettings } from '@/stores/settings';
 import { colors, spacing } from '@/theme';
 
-const RESULT_TONE = {
-  ok: 'success',
-  duplicate: 'info',
-  not_member: 'warning',
-  invalid: 'danger',
-} as const;
+type ResultStatus = 'ok' | 'duplicate' | 'not_member' | 'invalid';
 
 /**
  * Pointage par le responsable : chaque scan est gardé sur le téléphone avec son heure,
@@ -53,7 +48,7 @@ export default function ScanScreen() {
     });
   };
 
-  const label = (status: keyof typeof RESULT_TONE, name?: string) =>
+  const label = (status: ResultStatus, name?: string) =>
     ({
       ok: t('scan.ok', { name }),
       duplicate: t('scan.duplicate', { name }),

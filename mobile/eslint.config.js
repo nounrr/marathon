@@ -12,8 +12,9 @@ module.exports = defineConfig([
       'no-restricted-syntax': [
         'error',
         {
+          // Seulement dans les styles : StyleSheet.create(...) et les props « style ».
           selector:
-            "Property[key.name=/^(margin|padding)(Left|Right)$|^(left|right)$|^border(Left|Right)(Width|Color)$|^border(Top|Bottom)(Left|Right)Radius$/]",
+            ":matches(CallExpression[callee.property.name='create'], JSXAttribute[name.name=/style$/i]) Property[key.name=/^(margin|padding)(Left|Right)$|^(left|right)$|^border(Left|Right)(Width|Color)$|^border(Top|Bottom)(Left|Right)Radius$/]",
           message:
             'Utiliser les propriétés logiques (marginStart, paddingEnd, start, end…) pour le sens droite à gauche.',
         },
