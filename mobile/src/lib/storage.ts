@@ -33,4 +33,24 @@ export const storage = {
 export const STORAGE_KEYS = {
   locale: 'deuxmers.locale',
   token: 'deuxmers.token',
+  scanQueue: 'deuxmers.scan-queue',
+  registrations: 'deuxmers.registrations',
 } as const;
+
+/** Lecture et écriture d'objets JSON (cache hors ligne). */
+export async function readJson<T>(key: string): Promise<T | null> {
+  try {
+    const raw = await storage.get(key);
+    return raw ? (JSON.parse(raw) as T) : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function writeJson(key: string, value: unknown): Promise<void> {
+  try {
+    await storage.set(key, JSON.stringify(value));
+  } catch {
+    // Le cache est facultatif : une écriture ratée ne bloque jamais l'app.
+  }
+}

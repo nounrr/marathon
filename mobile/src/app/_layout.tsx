@@ -2,46 +2,91 @@ import {
   IBMPlexSansArabic_400Regular,
   IBMPlexSansArabic_700Bold,
 } from '@expo-google-fonts/ibm-plex-sans-arabic';
+import NetInfo from '@react-native-community/netinfo';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
+import * as Notifications from 'expo-notifications';
+import { Stack, useRouter } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { Platform } from 'react-native';
 
+import { useMe } from '@/api/auth';
 import { queryClient } from '@/api/query-client';
+import { registerForPush, routeForNotification } from '@/lib/push';
+import { disconnectRealtime } from '@/lib/realtime';
 import { useAuth } from '@/stores/auth';
+import { useScanQueue } from '@/stores/scan-queue';
 import { useSettings } from '@/stores/settings';
 import { colors } from '@/theme';
 
 void SplashScreen.preventAutoHideAsync();
 
+/** Tâches liées au compte connecté : profil, notifications push, envoi des scans en attente. */
+function Session() {
+  const token = useAuth((state) => state.token);
+  const router = useRouter();
+  useMe();
+
+  useEffect(() => {
+    if (token) {
+      void registerForPush();
+    } else {
+      disconnectRealtime();
+    }
+  }, [token]);
+
+  useEffect(() => {
+    // Les pointages scannés hors ligne partent dès que la connexion revient.
+    const unsubscribe = NetInfo.addEventListener((state) => {
+      if (state.isConnected) void useScanQueue.getState().flush();
+    });
+    return unsubscribe;
+  }, []);
+
+  useEffect(() => {
+    if (Platform.OS === 'web') return;
+    const subscription = Notifications.addNotificationResponseReceivedListener((response) => {
+      const route = routeForNotification(response.notification.request.content.data);
+      if (route) router.push(route);
+    });
+    return () => subscription.remove();
+  }, [router]);
+
+  return null;
+}
+
 export default function RootLayout() {
   const ready = useSettings((state) => state.ready);
+  const restored = useAuth((state) => state.restored);
   const [fontsLoaded, fontError] = useFonts({
     IBMPlexSansArabic_400Regular,
     IBMPlexSansArabic_700Bold,
   });
   const fontsDone = fontsLoaded || fontError !== null;
+  const allReady = ready && restored && fontsDone;
 
   useEffect(() => {
     void useAuth.getState().restore();
     void useSettings.getState().bootstrap();
+    void useScanQueue.getState().restore();
   }, []);
 
   useEffect(() => {
-    if (ready && fontsDone) {
+    if (allReady) {
       void SplashScreen.hideAsync();
     }
-  }, [ready, fontsDone]);
+  }, [allReady]);
 
-  if (!ready || !fontsDone) {
+  if (!allReady) {
     return null;
   }
 
   return (
     <QueryClientProvider client={queryClient}>
-      <StatusBar style="dark" />
+      <StatusBar style="light" />
+      <Session />
       <Stack
         screenOptions={{
           headerShown: false,

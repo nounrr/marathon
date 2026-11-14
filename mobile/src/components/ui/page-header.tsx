@@ -1,12 +1,15 @@
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import type { ComponentProps, ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { useRouter } from 'expo-router';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { colors, gradients, palette, radius, spacing } from '@/theme';
 
 import { AppText } from './app-text';
+import { DirectionalIcon } from './directional-icon';
 
 type Props = {
   title: string;
@@ -14,12 +17,16 @@ type Props = {
   eyebrow?: string;
   icon?: ComponentProps<typeof Ionicons>['name'];
   large?: boolean;
+  /** Affiche un bouton retour (écrans ouverts depuis un onglet). */
+  back?: boolean;
   children?: ReactNode;
 };
 
 /** En-tête en dégradé « deux mers », avec un soleil et une vague en décor. */
-export function PageHeader({ title, subtitle, eyebrow, icon, large, children }: Props) {
+export function PageHeader({ title, subtitle, eyebrow, icon, large, back, children }: Props) {
   const insets = useSafeAreaInsets();
+  const router = useRouter();
+  const { t } = useTranslation();
 
   return (
     <LinearGradient
@@ -30,6 +37,17 @@ export function PageHeader({ title, subtitle, eyebrow, icon, large, children }: 
     >
       <View style={styles.sun} />
       <View style={styles.sunHalo} />
+      {back ? (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('common.back')}
+          hitSlop={12}
+          onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
+          style={styles.back}
+        >
+          <DirectionalIcon name="chevron-back" size={24} color={palette.white} />
+        </Pressable>
+      ) : null}
       {icon ? (
         <View style={styles.icon}>
           <Ionicons name={icon} size={26} color={palette.white} />
@@ -87,6 +105,15 @@ const styles = StyleSheet.create({
     borderRadius: radius.pill,
     backgroundColor: palette.orange,
     opacity: 0.18,
+  },
+  back: {
+    width: 44,
+    height: 44,
+    borderRadius: radius.pill,
+    backgroundColor: 'rgba(255, 255, 255, 0.16)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: spacing.sm,
   },
   icon: {
     width: 48,

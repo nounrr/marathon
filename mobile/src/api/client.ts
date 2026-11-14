@@ -93,3 +93,37 @@ export async function api<T>(path: string, options: Options = {}): Promise<T> {
 
   return payload as T;
 }
+
+/** Ajoute un fichier local à un FormData (React Native et web). */
+export function appendFile(
+  form: FormData,
+  field: string,
+  file: { uri: string; name: string; type: string; file?: File },
+): void {
+  if (file.file) {
+    form.append(field, file.file, file.name);
+  } else {
+    form.append(field, { uri: file.uri, name: file.name, type: file.type } as unknown as Blob);
+  }
+}
+
+/** Message à afficher pour une erreur d'appel API. */
+export function errorMessage(
+  error: unknown,
+  t: (key: 'errors.network' | 'errors.server') => string,
+): string {
+  if (error instanceof NetworkError) return t('errors.network');
+  if (error instanceof ApiError) {
+    const first = Object.values(error.errors)[0]?.[0];
+    return first ?? (error.message || t('errors.server'));
+  }
+  return t('errors.server');
+}
+
+/** Erreurs de validation par champ (premier message de chaque champ). */
+export function fieldErrors(error: unknown): Record<string, string> {
+  if (!(error instanceof ApiError)) return {};
+  return Object.fromEntries(
+    Object.entries(error.errors).map(([field, messages]) => [field, messages[0] ?? '']),
+  );
+}

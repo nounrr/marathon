@@ -6,7 +6,7 @@ import { AppText } from './app-text';
 
 type Props = Omit<PressableProps, 'children' | 'style'> & {
   label: string;
-  variant?: 'action' | 'outline';
+  variant?: 'action' | 'outline' | 'primary' | 'danger';
   loading?: boolean;
 };
 
@@ -20,7 +20,7 @@ export function Button({ label, variant = 'action', loading, disabled, ...rest }
       disabled={disabled || loading}
       style={({ pressed }) => [
         styles.base,
-        outline ? styles.outline : styles.action,
+        outline ? styles.outline : styles[variant],
         (pressed || disabled) && styles.dimmed,
       ]}
       {...rest}
@@ -45,6 +45,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   action: { backgroundColor: colors.action },
+  primary: { backgroundColor: colors.primary },
+  danger: { backgroundColor: colors.danger },
   outline: { borderWidth: 2, borderColor: colors.primary },
   dimmed: { opacity: 0.7 },
 });
