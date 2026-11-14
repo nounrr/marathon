@@ -37,9 +37,12 @@ class VolunteerGroupResource extends Resource
 
     protected static ?int $navigationSort = 3;
 
+    /** Libellés en français : pas de majuscule à chaque mot. */
+    protected static bool $hasTitleCaseModelLabel = false;
+
     protected static ?string $modelLabel = 'groupe';
 
-    protected static ?string $pluralModelLabel = 'groupes';
+    protected static ?string $pluralModelLabel = 'Groupes';
 
     public static function form(Schema $schema): Schema
     {

@@ -23,9 +23,12 @@ class HelpAlertResource extends Resource
 
     protected static ?int $navigationSort = 6;
 
+    /** Libellés en français : pas de majuscule à chaque mot. */
+    protected static bool $hasTitleCaseModelLabel = false;
+
     protected static ?string $modelLabel = 'alerte';
 
-    protected static ?string $pluralModelLabel = 'alertes « Besoin d\'aide »';
+    protected static ?string $pluralModelLabel = 'Alertes « Besoin d\'aide »';
 
     public static function canCreate(): bool
     {

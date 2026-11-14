@@ -23,9 +23,12 @@ class CheckinResource extends Resource
 
     protected static ?int $navigationSort = 5;
 
+    /** Libellés en français : pas de majuscule à chaque mot. */
+    protected static bool $hasTitleCaseModelLabel = false;
+
     protected static ?string $modelLabel = 'pointage';
 
-    protected static ?string $pluralModelLabel = 'présences en direct';
+    protected static ?string $pluralModelLabel = 'Présences en direct';
 
     public static function canCreate(): bool
     {

@@ -23,9 +23,12 @@ class WaitlistEntryResource extends Resource
 
     protected static ?int $navigationSort = 4;
 
+    /** Libellés en français : pas de majuscule à chaque mot. */
+    protected static bool $hasTitleCaseModelLabel = false;
+
     protected static ?string $modelLabel = 'entrée de liste d\'attente';
 
-    protected static ?string $pluralModelLabel = 'liste d\'attente';
+    protected static ?string $pluralModelLabel = 'Liste d\'attente';
 
     public static function canCreate(): bool
     {

@@ -19,6 +19,7 @@ class LatestHelpAlerts extends TableWidget
             ->query(HelpAlert::query()->with('profile.user', 'group')->latest('id'))
             ->poll('15s')
             ->paginated([5])
+            ->emptyStateHeading('Aucune alerte')
             ->columns([
                 TextColumn::make('created_at')->label('Heure')->dateTime('d/m H:i'),
                 TextColumn::make('profile.user.name')->label('Bénévole'),

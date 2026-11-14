@@ -29,9 +29,12 @@ class VolunteerProfileResource extends Resource
 
     protected static ?int $navigationSort = 1;
 
+    /** Libellés en français : pas de majuscule à chaque mot. */
+    protected static bool $hasTitleCaseModelLabel = false;
+
     protected static ?string $modelLabel = 'bénévole';
 
-    protected static ?string $pluralModelLabel = 'bénévoles';
+    protected static ?string $pluralModelLabel = 'Bénévoles';
 
     public const STATUS_LABELS = ['applied' => 'Candidature', 'approved' => 'Approuvé', 'rejected' => 'Refusé', 'assigned' => 'Dans un groupe'];
 

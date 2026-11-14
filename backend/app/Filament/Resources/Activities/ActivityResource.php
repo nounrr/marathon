@@ -25,9 +25,12 @@ class ActivityResource extends Resource
 
     protected static ?int $navigationSort = 2;
 
+    /** Libellés en français : pas de majuscule à chaque mot. */
+    protected static bool $hasTitleCaseModelLabel = false;
+
     protected static ?string $modelLabel = 'activité';
 
-    protected static ?string $pluralModelLabel = 'journal d\'activité';
+    protected static ?string $pluralModelLabel = 'Journal d\'activité';
 
     public const LOG_LABELS = ['payments' => 'Paiements', 'roles' => 'Rôles', 'chat' => 'Chat', 'deletions' => 'Suppressions'];
 

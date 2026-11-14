@@ -29,8 +29,10 @@ class AdminPanelProvider extends PanelProvider
             ->brandName('Course des Deux Mers')
             ->navigationGroups(['Événement', 'Inscriptions', 'Bénévoles', 'Chat', 'Publications', 'Administration'])
             ->colors([
-                'primary' => Color::hex('#0B2545'),
+                // Corail pour les boutons d'action, comme dans l'app (section 13).
+                'primary' => Color::hex('#E4572E'),
                 'info' => Color::hex('#13A3A8'),
+                'gray' => Color::Slate,
                 'warning' => Color::hex('#F4A259'),
                 'danger' => Color::hex('#E4572E'),
             ])

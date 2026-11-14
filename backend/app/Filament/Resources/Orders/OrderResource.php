@@ -34,9 +34,12 @@ class OrderResource extends Resource
 
     protected static ?int $navigationSort = 2;
 
+    /** Libellés en français : pas de majuscule à chaque mot. */
+    protected static bool $hasTitleCaseModelLabel = false;
+
     protected static ?string $modelLabel = 'paiement';
 
-    protected static ?string $pluralModelLabel = 'paiements';
+    protected static ?string $pluralModelLabel = 'Paiements';
 
     public const STATUS_LABELS = [
         'pending_payment' => 'En attente', 'paid' => 'Payé', 'expired' => 'Expiré', 'cancelled' => 'Annulé', 'refunded' => 'Remboursé',

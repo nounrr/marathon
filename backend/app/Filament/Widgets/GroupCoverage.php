@@ -19,6 +19,7 @@ class GroupCoverage extends TableWidget
             ->query(VolunteerGroup::query()->with('shift'))
             ->poll('30s')
             ->paginated([10])
+            ->emptyStateHeading('Aucun groupe')
             ->columns([
                 TextColumn::make('name')->label('Groupe'),
                 TextColumn::make('shift.name')->label('Créneau'),

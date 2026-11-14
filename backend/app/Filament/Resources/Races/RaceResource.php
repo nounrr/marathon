@@ -34,9 +34,12 @@ class RaceResource extends Resource
 
     protected static ?int $navigationSort = 2;
 
+    /** Libellés en français : pas de majuscule à chaque mot. */
+    protected static bool $hasTitleCaseModelLabel = false;
+
     protected static ?string $modelLabel = 'course';
 
-    protected static ?string $pluralModelLabel = 'courses';
+    protected static ?string $pluralModelLabel = 'Courses';
 
     /** Réservé au super admin (section 3 : éditions, courses et tarifs). */
     public static function canAccess(): bool

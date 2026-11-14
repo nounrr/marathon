@@ -36,9 +36,12 @@ class RegistrationResource extends Resource
 
     protected static ?int $navigationSort = 1;
 
+    /** Libellés en français : pas de majuscule à chaque mot. */
+    protected static bool $hasTitleCaseModelLabel = false;
+
     protected static ?string $modelLabel = 'inscription';
 
-    protected static ?string $pluralModelLabel = 'inscriptions';
+    protected static ?string $pluralModelLabel = 'Inscriptions';
 
     public const STATUS_LABELS = [
         'draft' => 'Brouillon', 'pending_payment' => 'En attente de paiement', 'paid' => 'Payée', 'confirmed' => 'Confirmée',

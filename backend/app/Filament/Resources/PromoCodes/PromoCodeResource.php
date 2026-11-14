@@ -30,9 +30,12 @@ class PromoCodeResource extends Resource
 
     protected static ?int $navigationSort = 3;
 
+    /** Libellés en français : pas de majuscule à chaque mot. */
+    protected static bool $hasTitleCaseModelLabel = false;
+
     protected static ?string $modelLabel = 'code promo';
 
-    protected static ?string $pluralModelLabel = 'codes promo';
+    protected static ?string $pluralModelLabel = 'Codes promo';
 
     public static function form(Schema $schema): Schema
     {

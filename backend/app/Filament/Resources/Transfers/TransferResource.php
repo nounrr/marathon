@@ -22,9 +22,12 @@ class TransferResource extends Resource
 
     protected static ?int $navigationSort = 3;
 
+    /** Libellés en français : pas de majuscule à chaque mot. */
+    protected static bool $hasTitleCaseModelLabel = false;
+
     protected static ?string $modelLabel = 'transfert';
 
-    protected static ?string $pluralModelLabel = 'transferts';
+    protected static ?string $pluralModelLabel = 'Transferts';
 
     public static function canCreate(): bool
     {

@@ -28,9 +28,12 @@ class VolunteerShiftResource extends Resource
 
     protected static ?int $navigationSort = 2;
 
+    /** Libellés en français : pas de majuscule à chaque mot. */
+    protected static bool $hasTitleCaseModelLabel = false;
+
     protected static ?string $modelLabel = 'créneau';
 
-    protected static ?string $pluralModelLabel = 'créneaux';
+    protected static ?string $pluralModelLabel = 'Créneaux';
 
     public static function form(Schema $schema): Schema
     {

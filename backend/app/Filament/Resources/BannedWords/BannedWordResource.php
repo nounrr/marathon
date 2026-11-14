@@ -27,9 +27,12 @@ class BannedWordResource extends Resource
 
     protected static ?int $navigationSort = 3;
 
+    /** Libellés en français : pas de majuscule à chaque mot. */
+    protected static bool $hasTitleCaseModelLabel = false;
+
     protected static ?string $modelLabel = 'mot interdit';
 
-    protected static ?string $pluralModelLabel = 'mots interdits';
+    protected static ?string $pluralModelLabel = 'Mots interdits';
 
     public static function form(Schema $schema): Schema
     {

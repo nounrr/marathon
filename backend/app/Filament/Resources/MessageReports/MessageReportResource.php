@@ -27,9 +27,12 @@ class MessageReportResource extends Resource
 
     protected static ?int $navigationSort = 2;
 
+    /** Libellés en français : pas de majuscule à chaque mot. */
+    protected static bool $hasTitleCaseModelLabel = false;
+
     protected static ?string $modelLabel = 'signalement';
 
-    protected static ?string $pluralModelLabel = 'messages signalés';
+    protected static ?string $pluralModelLabel = 'Messages signalés';
 
     public static function canCreate(): bool
     {

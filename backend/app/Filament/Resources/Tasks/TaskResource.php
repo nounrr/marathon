@@ -33,9 +33,12 @@ class TaskResource extends Resource
 
     protected static ?int $navigationSort = 4;
 
+    /** Libellés en français : pas de majuscule à chaque mot. */
+    protected static bool $hasTitleCaseModelLabel = false;
+
     protected static ?string $modelLabel = 'tâche';
 
-    protected static ?string $pluralModelLabel = 'tâches';
+    protected static ?string $pluralModelLabel = 'Tâches';
 
     public const STATUS_LABELS = ['todo' => 'À faire', 'in_progress' => 'En cours', 'done' => 'Terminée'];
 

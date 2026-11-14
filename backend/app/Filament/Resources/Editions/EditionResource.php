@@ -30,9 +30,12 @@ class EditionResource extends Resource
 
     protected static ?int $navigationSort = 1;
 
+    /** Libellés en français : pas de majuscule à chaque mot. */
+    protected static bool $hasTitleCaseModelLabel = false;
+
     protected static ?string $modelLabel = 'édition';
 
-    protected static ?string $pluralModelLabel = 'éditions';
+    protected static ?string $pluralModelLabel = 'Éditions';
 
     /** Réservé au super admin (section 3 : éditions, courses et tarifs). */
     public static function canAccess(): bool

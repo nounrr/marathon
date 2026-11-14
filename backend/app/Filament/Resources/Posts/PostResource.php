@@ -39,9 +39,12 @@ class PostResource extends Resource
 
     protected static ?int $navigationSort = 1;
 
+    /** Libellés en français : pas de majuscule à chaque mot. */
+    protected static bool $hasTitleCaseModelLabel = false;
+
     protected static ?string $modelLabel = 'publication';
 
-    protected static ?string $pluralModelLabel = 'publications';
+    protected static ?string $pluralModelLabel = 'Publications';
 
     public const TYPE_LABELS = ['news' => 'Actualité', 'alert' => 'Annonce urgente', 'sponsor' => 'Pub sponsor', 'reminder' => 'Rappel'];
 

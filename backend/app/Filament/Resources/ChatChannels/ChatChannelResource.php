@@ -27,9 +27,12 @@ class ChatChannelResource extends Resource
 
     protected static ?int $navigationSort = 1;
 
+    /** Libellés en français : pas de majuscule à chaque mot. */
+    protected static bool $hasTitleCaseModelLabel = false;
+
     protected static ?string $modelLabel = 'salon';
 
-    protected static ?string $pluralModelLabel = 'salons';
+    protected static ?string $pluralModelLabel = 'Salons';
 
     public const TYPE_LABELS = [
         'public' => 'Public', 'announcement' => 'Annonces (lecture seule)', 'race' => 'Course', 'parents' => 'Parents',

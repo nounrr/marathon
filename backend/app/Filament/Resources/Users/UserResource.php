@@ -34,9 +34,12 @@ class UserResource extends Resource
 
     protected static ?int $navigationSort = 1;
 
+    /** Libellés en français : pas de majuscule à chaque mot. */
+    protected static bool $hasTitleCaseModelLabel = false;
+
     protected static ?string $modelLabel = 'utilisateur';
 
-    protected static ?string $pluralModelLabel = 'utilisateurs';
+    protected static ?string $pluralModelLabel = 'Utilisateurs';
 
     public const ROLE_LABELS = ['super_admin' => 'Super admin', 'admin' => 'Admin', 'volunteer' => 'Bénévole', 'runner' => 'Coureur / parent'];
 
