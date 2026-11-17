@@ -2,9 +2,14 @@ import { StyleSheet, Text, type TextProps } from 'react-native';
 
 import { isRtlLocale } from '@/i18n/locales';
 import { useSettings } from '@/stores/settings';
-import { arabicFont, colors, fontSize, latinFont } from '@/theme';
+import { arabicFont, colors, displayFont, latinFont } from '@/theme';
 
-type Variant = 'hero' | 'title' | 'subtitle' | 'body' | 'caption' | 'label';
+/**
+ * display : grands titres et chiffres (condensé, majuscules).
+ * section : titres de section (condensé, majuscules).
+ * title : titre d'écran ou de carte (condensé).
+ */
+type Variant = 'display' | 'hero' | 'section' | 'title' | 'subtitle' | 'body' | 'caption' | 'label';
 
 type Props = TextProps & {
   variant?: Variant;
@@ -13,18 +18,20 @@ type Props = TextProps & {
 };
 
 const LATIN: Record<Variant, string> = {
-  hero: latinFont.bold,
-  title: latinFont.bold,
+  display: displayFont.extrabold,
+  hero: displayFont.bold,
+  section: displayFont.bold,
+  title: displayFont.bold,
   subtitle: latinFont.semibold,
   body: latinFont.regular,
   caption: latinFont.regular,
-  label: latinFont.semibold,
+  label: latinFont.medium,
 };
 
-/** Texte de l'app : Inter en alphabet latin, IBM Plex Sans Arabic en ar et ary. */
+/** Texte de l'app : Barlow Condensed pour les titres, Inter pour le texte, IBM Plex Sans Arabic en ar et ary. */
 export function AppText({ variant = 'body', muted, color, style, ...rest }: Props) {
   const rtl = useSettings((state) => isRtlLocale(state.locale));
-  const bold = variant !== 'body' && variant !== 'caption';
+  const bold = variant !== 'body' && variant !== 'caption' && variant !== 'label';
   const family = rtl ? (bold ? arabicFont.bold : arabicFont.regular) : LATIN[variant];
 
   return (
@@ -34,6 +41,7 @@ export function AppText({ variant = 'body', muted, color, style, ...rest }: Prop
         styles.base,
         styles[variant],
         { fontFamily: family },
+        rtl && styles.noCase,
         muted && styles.muted,
         color ? { color } : null,
         style,
@@ -45,10 +53,14 @@ export function AppText({ variant = 'body', muted, color, style, ...rest }: Prop
 const styles = StyleSheet.create({
   base: { color: colors.text, textAlign: 'auto' },
   muted: { color: colors.textMuted },
-  hero: { fontSize: fontSize.hero, lineHeight: 34, letterSpacing: -0.4 },
-  title: { fontSize: fontSize.title, lineHeight: 28, letterSpacing: -0.3 },
-  subtitle: { fontSize: fontSize.subtitle, lineHeight: 24, letterSpacing: -0.1 },
-  body: { fontSize: fontSize.body, lineHeight: 22 },
-  caption: { fontSize: fontSize.caption, lineHeight: 18 },
-  label: { fontSize: 12, lineHeight: 16, letterSpacing: 0.6, textTransform: 'uppercase' },
+  // L'arabe n'a pas de majuscules ni d'espacement de lettres.
+  noCase: { textTransform: 'none', letterSpacing: 0 },
+  display: { fontSize: 44, lineHeight: 46, textTransform: 'uppercase', letterSpacing: 0.2 },
+  hero: { fontSize: 34, lineHeight: 36, textTransform: 'uppercase', letterSpacing: 0.3 },
+  section: { fontSize: 20, lineHeight: 24, textTransform: 'uppercase', letterSpacing: 0.6 },
+  title: { fontSize: 24, lineHeight: 28, letterSpacing: 0.2 },
+  subtitle: { fontSize: 16, lineHeight: 22 },
+  body: { fontSize: 15, lineHeight: 22 },
+  caption: { fontSize: 13, lineHeight: 18 },
+  label: { fontSize: 13, lineHeight: 18 },
 });

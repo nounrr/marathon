@@ -8,12 +8,12 @@ import { AppText } from '@/components/ui/app-text';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Badge, ErrorState, Loading } from '@/components/ui/feedback';
-import { ListRow } from '@/components/ui/list-row';
+import { ListGroup, ListRow } from '@/components/ui/list-row';
 import { PageHeader } from '@/components/ui/page-header';
 import { Screen } from '@/components/ui/screen';
 import { useRequireAuth } from '@/hooks/use-require-auth';
 import { toDateInput } from '@/lib/format';
-import { colors, spacing } from '@/theme';
+import { spacing } from '@/theme';
 
 /** Moi et mes enfants : les personnes que ce compte peut inscrire aux courses. */
 export default function ParticipantsScreen() {
@@ -46,21 +46,24 @@ export default function ParticipantsScreen() {
         </Card>
       ) : (
         <>
-          {participants.data?.map((participant) => (
-            <ListRow
-              key={participant.id}
-              icon={participant.is_self ? 'person' : 'happy'}
-              tint={participant.is_self ? colors.primary : colors.highlight}
-              title={`${participant.first_name} ${participant.last_name}`}
-              subtitle={`${participant.is_self ? t('common.me') : t('participants.child')}${participant.birth_date ? ` · ${toDateInput(participant.birth_date)}` : ''}`}
-              trailing={
-                participant.birth_date ? undefined : (
-                  <Badge tone="warning" label={t('participants.incomplete')} />
-                )
-              }
-              onPress={() => setEditing(participant)}
-            />
-          ))}
+          {participants.data && participants.data.length > 0 ? (
+            <ListGroup>
+              {participants.data.map((participant) => (
+                <ListRow
+                  key={participant.id}
+                  icon={participant.is_self ? 'person' : 'happy'}
+                  title={`${participant.first_name} ${participant.last_name}`}
+                  subtitle={`${participant.is_self ? t('common.me') : t('participants.child')}${participant.birth_date ? ` · ${toDateInput(participant.birth_date)}` : ''}`}
+                  trailing={
+                    participant.birth_date ? undefined : (
+                      <Badge tone="warning" label={t('participants.incomplete')} />
+                    )
+                  }
+                  onPress={() => setEditing(participant)}
+                />
+              ))}
+            </ListGroup>
+          ) : null}
           {participants.data ? (
             <Button label={t('participants.addChild')} onPress={() => setEditing('new')} />
           ) : null}

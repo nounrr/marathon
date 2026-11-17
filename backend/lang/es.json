@@ -97,7 +97,7 @@
   "chat.urgent_group_only": "Un mensaje urgente solo se envía en una sala de grupo.",
   "push.chat_message.title": ":group",
   "push.chat_message.body": ":name: :text",
-  "push.chat_urgent.title": "Urgente — :group",
+  "push.chat_urgent.title": "Urgente: :group",
   "push.chat_urgent.body": ":name: :text",
   "push.bib_pickup.title": "Recogida de dorsales mañana",
   "push.bib_pickup.body": "Muestra el código QR de tu dorsal desde la aplicación."

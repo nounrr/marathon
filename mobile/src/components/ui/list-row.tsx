@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import type { ComponentProps, ReactNode } from 'react';
+import { Children, Fragment, isValidElement, type ComponentProps, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { colors, radius, spacing } from '@/theme';
@@ -9,32 +9,40 @@ import { DirectionalIcon } from './directional-icon';
 
 type Props = {
   icon?: ComponentProps<typeof Ionicons>['name'];
-  /** Conservé pour compatibilité : toutes les icônes sont bleues, sauf les actions destructives. */
+  /** Couleur de l'icône (gris par défaut). */
   tint?: string;
   title: string;
   subtitle?: string;
+  /** Élément à gauche à la place de l'icône (distance, avatar…). */
+  leading?: ReactNode;
   trailing?: ReactNode;
   onPress?: () => void;
   danger?: boolean;
 };
 
-/** Ligne de liste sobre : icône bleue sur fond bleu clair, titre, sous-titre, chevron. */
-export function ListRow({ icon, title, subtitle, trailing, onPress, danger }: Props) {
-  const tone = danger ? colors.danger : colors.primary;
+/** Ligne d'une liste groupée (à placer dans un ListGroup). */
+export function ListRow({
+  icon,
+  tint,
+  title,
+  subtitle,
+  leading,
+  trailing,
+  onPress,
+  danger,
+}: Props) {
   const content = (
     <>
-      {icon ? (
-        <View
-          style={[
-            styles.icon,
-            { backgroundColor: danger ? colors.dangerSoft : colors.primarySoft },
-          ]}
-        >
-          <Ionicons name={icon} size={20} color={tone} />
-        </View>
-      ) : null}
+      {leading ??
+        (icon ? (
+          <Ionicons
+            name={icon}
+            size={22}
+            color={danger ? colors.danger : (tint ?? colors.textMuted)}
+          />
+        ) : null)}
       <View style={styles.text}>
-        <AppText variant="subtitle" color={danger ? colors.danger : undefined} style={styles.title}>
+        <AppText variant="subtitle" color={danger ? colors.danger : undefined}>
           {title}
         </AppText>
         {subtitle ? (
@@ -44,9 +52,7 @@ export function ListRow({ icon, title, subtitle, trailing, onPress, danger }: Pr
         ) : null}
       </View>
       {trailing}
-      {onPress && !trailing ? (
-        <DirectionalIcon name="chevron-forward" size={18} color={colors.textMuted} />
-      ) : null}
+      {onPress ? <DirectionalIcon name="chevron-forward" size={16} color={colors.border} /> : null}
     </>
   );
 
@@ -66,27 +72,53 @@ export function ListRow({ icon, title, subtitle, trailing, onPress, danger }: Pr
   );
 }
 
+/** Liste groupée : un seul bloc blanc, lignes séparées par un trait fin. */
+export function ListGroup({ title, children }: { title?: string; children: ReactNode }) {
+  const items = Children.toArray(children).filter(isValidElement);
+
+  return (
+    <View style={styles.groupWrap}>
+      {title ? (
+        <AppText variant="caption" muted style={styles.groupTitle}>
+          {title}
+        </AppText>
+      ) : null}
+      <View style={styles.group}>
+        {items.map((item, index) => (
+          <Fragment key={item.key ?? index}>
+            {index > 0 ? <View style={styles.divider} /> : null}
+            {item}
+          </Fragment>
+        ))}
+      </View>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
   row: {
-    minHeight: 64,
+    minHeight: 56,
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.md,
-    backgroundColor: colors.surface,
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    borderColor: colors.border,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm + 4,
+    backgroundColor: colors.surface,
   },
   pressed: { backgroundColor: colors.background },
-  icon: {
-    width: 40,
-    height: 40,
-    borderRadius: radius.md,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
   text: { flex: 1, gap: 2 },
-  title: { fontSize: 16 },
+  groupWrap: { gap: spacing.xs + 2 },
+  groupTitle: { paddingHorizontal: spacing.xs },
+  group: {
+    backgroundColor: colors.surface,
+    borderRadius: radius.lg,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: colors.border,
+    overflow: 'hidden',
+  },
+  divider: {
+    height: StyleSheet.hairlineWidth,
+    backgroundColor: colors.border,
+    marginStart: spacing.md,
+  },
 });

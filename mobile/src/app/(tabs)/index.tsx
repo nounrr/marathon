@@ -1,42 +1,26 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { trackPost, useFeed } from '@/api/feed';
 import { useEdition, useRaces } from '@/api/races';
 import { PostCard, plainText, SponsorBanners } from '@/components/post-card';
-import { QuickAction } from '@/components/quick-action';
-import { RaceCard } from '@/components/race-card';
 import { AppText } from '@/components/ui/app-text';
 import { Button } from '@/components/ui/button';
 import { Loading } from '@/components/ui/feedback';
+import { ListGroup, ListRow } from '@/components/ui/list-row';
 import { PageHeader } from '@/components/ui/page-header';
 import { PhotoBanner } from '@/components/ui/photo-banner';
 import { Screen } from '@/components/ui/screen';
 import { formatNumber } from '@/i18n/locales';
 import { openLink } from '@/lib/files';
-import { formatDate, splitDistance } from '@/lib/format';
+import { formatDate, formatDateTime, formatMoney, splitDistance } from '@/lib/format';
 import { useAuth } from '@/stores/auth';
 import { useSettings } from '@/stores/settings';
 import { colors, palette, radius, spacing } from '@/theme';
-import { photos, racePhoto } from '@/theme/photos';
-
-// Les 4 épreuves, affichées tant que l'API n'a pas répondu (ou hors ligne).
-const FALLBACK = [
-  { key: 'half', distance: '21,1', unit: 'km', name: 'raceHalf', kids: false, photo: photos.half },
-  { key: 'tenk', distance: '10', unit: 'km', name: 'raceTenK', kids: false, photo: photos.tenk },
-  {
-    key: 'kids1500',
-    distance: '1500',
-    unit: 'm',
-    name: 'raceKids',
-    kids: true,
-    photo: photos.kids,
-  },
-  { key: 'kids800', distance: '800', unit: 'm', name: 'raceKids', kids: true, photo: photos.kids },
-] as const;
+import { photos } from '@/theme/photos';
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -50,11 +34,9 @@ export default function HomeScreen() {
   const feed = useFeed();
   const alert = feed.data?.alert;
 
-  // Date de l'épreuve principale (la plus longue) pour le compte à rebours.
-  const main = races.data?.reduce<(typeof races.data)[number] | undefined>(
-    (best, race) => (!best || race.distance_m > best.distance_m ? race : best),
-    undefined,
-  );
+  // Épreuves de la plus longue à la plus courte ; la première donne la date du compte à rebours.
+  const sorted = [...(races.data ?? [])].sort((a, b) => b.distance_m - a.distance_m);
+  const main = sorted[0];
   // Heure lue une fois à l'ouverture de l'écran (le compte à rebours est en jours).
   const [now] = useState(() => Date.now());
   const days = main
@@ -71,13 +53,40 @@ export default function HomeScreen() {
         <PageHeader
           large
           title={t('common.appName')}
-          eyebrow={
-            user ? t('home.welcomeName', { name: user.name.split(' ')[0] }) : t('home.welcome')
-          }
-          subtitle={t('home.location')}
+          eyebrow={user ? t('home.welcomeName', { name: user.name.split(' ')[0] }) : undefined}
+          subtitle={edition.data?.name}
         />
       }
     >
+      <PhotoBanner
+        source={edition.data?.image_url ? { uri: edition.data.image_url } : photos.hero}
+        height={340}
+        rounded={false}
+        style={styles.hero}
+      >
+        <AppText variant="caption" color={palette.white} style={styles.heroMeta}>
+          {main
+            ? `${formatDate(main.starts_at, locale)} · ${t('home.location')}`
+            : t('home.location')}
+        </AppText>
+        <AppText variant="display" color={palette.white}>
+          {t('common.appName')}
+        </AppText>
+        {days !== null ? (
+          <View style={styles.countdown}>
+            <AppText variant="display" color={palette.orange} style={styles.days}>
+              {formatNumber(days, locale)}
+            </AppText>
+            <AppText variant="subtitle" color={palette.white}>
+              {t('home.daysToGo')}
+            </AppText>
+          </View>
+        ) : null}
+        <View style={styles.heroAction}>
+          <Button label={t('home.actionRegister')} onPress={() => router.push('/races')} />
+        </View>
+      </PhotoBanner>
+
       {alert ? (
         <Pressable
           accessibilityRole="alert"
@@ -89,115 +98,63 @@ export default function HomeScreen() {
         >
           <Ionicons name="alert-circle" size={22} color={colors.danger} />
           <View style={styles.flex}>
-            <AppText variant="label" color={colors.danger}>
-              {t('feed.alert')}
-            </AppText>
-            <AppText variant="subtitle" style={styles.alertTitle}>
-              {alert.title}
-            </AppText>
+            <AppText variant="subtitle">{alert.title}</AppText>
             {alert.body ? <AppText muted>{plainText(alert.body)}</AppText> : null}
           </View>
         </Pressable>
       ) : null}
 
-      <PhotoBanner
-        source={edition.data?.image_url ? { uri: edition.data.image_url } : photos.hero}
-        height={260}
-      >
-        {days !== null ? (
-          <View style={styles.countdown}>
-            <AppText variant="label" color={palette.white}>
-              {t('home.countdown', { days: formatNumber(days, locale) })}
-            </AppText>
-          </View>
-        ) : null}
-        <AppText variant="hero" color={palette.white}>
-          {t('common.appName')}
-        </AppText>
-        <AppText color={palette.white} style={styles.heroText}>
-          {main
-            ? `${formatDate(main.starts_at, locale)} · ${t('home.location')}`
-            : t('common.tagline')}
-        </AppText>
-        <View style={styles.heroActions}>
-          <View style={styles.flex}>
-            <Button label={t('home.actionRegister')} onPress={() => router.push('/races')} />
-          </View>
-        </View>
-      </PhotoBanner>
-
       <SponsorBanners screen="home" banners={feed.data?.banners} />
 
       <View style={styles.sectionHead}>
-        <AppText variant="title" accessibilityRole="header">
+        <AppText variant="section" accessibilityRole="header">
           {t('home.racesTitle')}
         </AppText>
         <Pressable accessibilityRole="link" onPress={() => router.push('/races')} hitSlop={8}>
-          <AppText variant="caption" color={colors.primary} style={styles.link}>
+          <AppText variant="caption" color={colors.primary}>
             {t('home.seeAll')}
           </AppText>
         </Pressable>
       </View>
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        style={styles.carousel}
-        contentContainerStyle={styles.carouselContent}
-      >
-        {races.data
-          ? [...races.data]
-              .sort((a, b) => b.distance_m - a.distance_m)
-              .map((race) => {
-                const distance = splitDistance(race.distance_m, locale);
-                return (
-                  <RaceCard
-                    key={race.id}
-                    distance={distance.value}
-                    unit={t(`home.${distance.unit}`)}
-                    name={race.name}
-                    audience={
-                      race.is_full ? t('races.full') : t(race.is_kids ? 'home.kids' : 'home.adults')
-                    }
-                    photo={racePhoto(race)}
-                    onPress={() => router.push('/races')}
-                  />
-                );
-              })
-          : FALLBACK.map((race) => (
-              <RaceCard
-                key={race.key}
-                distance={race.distance}
-                unit={t(`home.${race.unit}`)}
-                name={t(`home.${race.name}`)}
-                audience={t(race.kids ? 'home.kids' : 'home.adults')}
-                photo={race.photo}
+      {races.isPending ? <Loading /> : null}
+      {sorted.length > 0 ? (
+        <ListGroup>
+          {sorted.map((race) => {
+            const distance = splitDistance(race.distance_m, locale);
+            return (
+              <ListRow
+                key={race.id}
+                leading={
+                  <View style={styles.distance}>
+                    <AppText variant="title" color={colors.primary} style={styles.distanceValue}>
+                      {distance.value}
+                    </AppText>
+                    <AppText variant="caption" color={colors.primary}>
+                      {t(`home.${distance.unit}`)}
+                    </AppText>
+                  </View>
+                }
+                title={race.name}
+                subtitle={formatDateTime(race.starts_at, locale)}
+                trailing={
+                  race.is_full ? (
+                    <AppText variant="caption" color={colors.danger}>
+                      {t('races.full')}
+                    </AppText>
+                  ) : race.price ? (
+                    <AppText variant="subtitle">
+                      {formatMoney(race.price.amount_cents, locale)}
+                    </AppText>
+                  ) : undefined
+                }
                 onPress={() => router.push('/races')}
               />
-            ))}
-      </ScrollView>
-
-      <AppText variant="title" accessibilityRole="header">
-        {t('home.quickTitle')}
-      </AppText>
-      {user ? (
-        <QuickAction
-          icon="ticket-outline"
-          label={t('profile.myRegistrations')}
-          onPress={() => router.push('/registrations')}
-        />
+            );
+          })}
+        </ListGroup>
       ) : null}
-      <QuickAction
-        icon="hand-left-outline"
-        label={t('home.actionVolunteer')}
-        onPress={() => router.push('/volunteer')}
-      />
-      <QuickAction
-        icon="chatbubbles-outline"
-        label={t('home.actionCommunity')}
-        onPress={() => router.push('/community')}
-      />
 
-      <AppText variant="title" accessibilityRole="header">
+      <AppText variant="section" accessibilityRole="header">
         {t('feed.newsTitle')}
       </AppText>
       {feed.isPending ? <Loading /> : null}
@@ -211,30 +168,29 @@ export default function HomeScreen() {
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  link: { fontWeight: '600' },
+  // Photo pleine largeur, collée sous la barre du haut.
+  hero: { marginHorizontal: -spacing.md, marginTop: -spacing.md },
+  heroMeta: { opacity: 0.9 },
+  countdown: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    gap: spacing.sm,
+    marginTop: spacing.xs,
+  },
+  days: { fontSize: 40, lineHeight: 42 },
+  heroAction: { marginTop: spacing.md, alignSelf: 'flex-start', minWidth: 220 },
   alert: {
     flexDirection: 'row',
     gap: spacing.sm + 2,
     backgroundColor: colors.surface,
     borderRadius: radius.lg,
-    borderWidth: 1,
+    borderWidth: StyleSheet.hairlineWidth,
     borderColor: colors.border,
-    borderStartWidth: 4,
+    borderStartWidth: 3,
     borderStartColor: colors.danger,
     padding: spacing.md,
   },
-  alertTitle: { fontSize: 16 },
-  countdown: {
-    alignSelf: 'flex-start',
-    backgroundColor: palette.orange,
-    borderRadius: radius.sm,
-    paddingHorizontal: spacing.sm,
-    paddingVertical: 3,
-    marginBottom: spacing.xs,
-  },
-  heroText: { opacity: 0.92 },
-  heroActions: { flexDirection: 'row', marginTop: spacing.sm },
   sectionHead: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
-  carousel: { marginHorizontal: -spacing.md, flexGrow: 0 },
-  carouselContent: { paddingHorizontal: spacing.md, gap: spacing.sm + 4 },
+  distance: { width: 64, flexDirection: 'row', alignItems: 'baseline', gap: 2 },
+  distanceValue: { fontSize: 26, lineHeight: 30 },
 });

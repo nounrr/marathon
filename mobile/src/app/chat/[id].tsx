@@ -288,7 +288,7 @@ export default function ChatScreen() {
           {channel?.can_moderate && selected.user.id !== me?.id ? (
             <Button
               variant="outline"
-              label={`${t('chat.mute')} — ${selected.user.name} (24 h)`}
+              label={`${t('chat.mute')} : ${selected.user.name} (24 h)`}
               onPress={() =>
                 actions.block.mutate(
                   { userId: selected.user.id, minutes: 24 * 60 },

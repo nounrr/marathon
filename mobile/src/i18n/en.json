@@ -48,7 +48,8 @@
     "m": "m",
     "welcomeName": "Welcome, {{name}}",
     "countdown": "{{days}} days to go",
-    "seeAll": "See all"
+    "seeAll": "See all",
+    "daysToGo": "days to the start"
   },
   "races": {
     "title": "Races",
@@ -68,7 +69,8 @@
   },
   "community": {
     "title": "Community",
-    "subtitle": "Live the race together"
+    "subtitle": "Live the race together",
+    "photoTitle": "Tangier, between two seas"
   },
   "volunteer": {
     "title": "Volunteers",
@@ -353,7 +355,7 @@
     "invalid": "QR code not recognised",
     "queued": "Scan kept on the phone",
     "bibTitle": "Bib pickup",
-    "bibOk": "Kit given to {{name}} — bib {{bib}}",
+    "bibOk": "Kit given to {{name}} · bib {{bib}}",
     "unavailable": "Scanning needs the app on a phone."
   },
   "attendance": {

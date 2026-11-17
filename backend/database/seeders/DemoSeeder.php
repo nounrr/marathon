@@ -45,7 +45,9 @@ class DemoSeeder extends Seeder
         $this->call(RoleSeeder::class);
         $password = config('deuxmers.demo_password');
 
-        $admin = User::firstOrCreate(['email' => 'admin@demo.test'], ['name' => 'Admin Démo', 'password' => $password, 'email_verified_at' => now()]);
+        $names = new DemoNames;
+
+        $admin = User::firstOrCreate(['email' => 'admin@demo.test'], ['name' => 'Équipe organisation', 'password' => $password, 'email_verified_at' => now()]);
         $admin->assignRole(Role::SuperAdmin->value);
 
         $raceDay = now()->addMonths(5)->next('Sunday')->startOfDay();
@@ -83,13 +85,22 @@ class DemoSeeder extends Seeder
         $payments = app(PaymentService::class);
         $locales = config('deuxmers.locales');
         foreach (range(1, 50) as $i) {
-            $user = User::factory()->create(['email' => "coureur$i@demo.test", 'password' => $password, 'locale' => $locales[$i % 5], 'country' => 'MA']);
+            [$first, $last, $gender] = $names->person($i);
+            $user = User::factory()->create(['name' => "$first $last", 'email' => "coureur$i@demo.test", 'password' => $password, 'locale' => $locales[$i % 5], 'country' => 'MA', 'phone' => $names->phone($i)]);
             $user->assignRole(Role::Runner->value);
-            $adult = Participant::factory()->for($user)->create(['first_name' => explode(' ', $user->name)[0], 'last_name' => explode(' ', $user->name, 2)[1] ?? 'Demo']);
+            $adult = Participant::factory()->for($user)->create([
+                'first_name' => $first, 'last_name' => $last, 'gender' => $gender, 'city' => $names->city($i),
+                'club' => $i % 4 === 0 ? $names->club($i) : null,
+                'emergency_contact' => ['name' => $names->person($i + 109)[0].' '.$last, 'phone' => $names->phone($i + 100)],
+            ]);
             $items = [['race_id' => $races[$i % 2 ? 'semi' : '10km']->ulid, 'participant_id' => $adult->ulid, 'tshirt_size' => 'M', 'target_time' => $i % 2 ? '1:55:00' : '0:55:00']];
 
             if ($i <= 10) {
-                $child = Participant::factory()->child($i % 2 ? 8 : 12)->for($user)->create(['last_name' => $adult->last_name]);
+                [$childFirst, , $childGender] = $names->person($i + 213);
+                $child = Participant::factory()->child($i % 2 ? 8 : 12)->for($user)->create([
+                    'first_name' => $childFirst, 'last_name' => $last, 'gender' => $childGender, 'city' => $adult->city,
+                    'emergency_contact' => $adult->emergency_contact,
+                ]);
                 $items[] = ['race_id' => $races[$i % 2 ? '800m' : '1500m']->ulid, 'participant_id' => $child->ulid, 'parental_consent' => true, 'parental_consent_name' => $user->name];
             }
 
@@ -108,23 +119,32 @@ class DemoSeeder extends Seeder
         ])->map(fn (array $shift) => VolunteerShift::create($shift + ['edition_id' => $edition->id]));
 
         $groups = collect([
-            ['name' => 'Retrait des dossards', 'zone' => 'Village de la course', 'shift' => 0, 'color' => '#0B2545', 'needed_skills' => ['reception']],
-            ['name' => 'Accueil enfants', 'zone' => 'Ligne de départ', 'shift' => 1, 'color' => '#F4A259', 'needed_skills' => ['first_aid']],
-            ['name' => 'Ravitaillement km 10', 'zone' => 'Corniche', 'shift' => 2, 'color' => '#13A3A8', 'needed_skills' => ['logistics']],
-            ['name' => 'Ligne d\'arrivée', 'zone' => 'Place des Nations', 'shift' => 2, 'color' => '#E4572E', 'needed_languages' => ['en', 'es']],
+            ['name' => 'Retrait des dossards', 'zone' => 'Village de la course', 'shift' => 0, 'color' => '#0A6CD6', 'needed_skills' => ['reception'],
+                'description' => 'Remise des dossards et des t-shirts. Vérifier le QR code et la pièce d\'identité.',
+                'meeting_point' => 'Tente d\'accueil, place des Nations', 'lat' => 35.7806, 'lng' => -5.8136],
+            ['name' => 'Accueil enfants', 'zone' => 'Ligne de départ des courses enfants', 'shift' => 1, 'color' => '#F26B1D', 'needed_skills' => ['first_aid'],
+                'description' => 'Placer les enfants par course, accompagner les plus jeunes jusqu\'au sas, rendre les enfants aux parents à l\'arrivée.',
+                'meeting_point' => 'Stade Ibn Batouta, entrée principale', 'lat' => 35.7487, 'lng' => -5.8364],
+            ['name' => 'Ravitaillement km 10', 'zone' => 'Boulevard Mohammed VI', 'shift' => 2, 'color' => '#0A6CD6', 'needed_skills' => ['logistics'],
+                'description' => 'Préparer les tables, servir eau et oranges, ramasser les gobelets après le passage des derniers coureurs.',
+                'meeting_point' => 'Corniche, à hauteur de la plage Malabata', 'lat' => 35.7728, 'lng' => -5.7811],
+            ['name' => 'Ligne d\'arrivée', 'zone' => 'Place des Nations', 'shift' => 2, 'color' => '#F26B1D', 'needed_languages' => ['en', 'es'],
+                'description' => 'Remise des médailles, orientation vers la zone de récupération, aide aux coureurs étrangers.',
+                'meeting_point' => 'Arche d\'arrivée, place des Nations', 'lat' => 35.7806, 'lng' => -5.8136],
         ])->map(fn (array $group) => VolunteerGroup::create([
             'edition_id' => $edition->id, 'shift_id' => $shifts[$group['shift']]->id, 'name' => $group['name'], 'zone' => $group['zone'],
-            'description' => 'Groupe de démonstration.', 'meeting_point' => 'Place des Nations, Tanger', 'lat' => 35.7806, 'lng' => -5.8136,
+            'description' => $group['description'], 'meeting_point' => $group['meeting_point'], 'lat' => $group['lat'], 'lng' => $group['lng'],
             'required_count' => 6, 'color' => $group['color'], 'needed_skills' => $group['needed_skills'] ?? [], 'needed_languages' => $group['needed_languages'] ?? [],
         ]));
 
         $volunteers = app(VolunteerService::class);
         foreach (range(1, 30) as $i) {
-            $user = User::factory()->create(['email' => "benevole$i@demo.test", 'password' => $password, 'phone' => '+2126000000'.str_pad((string) $i, 2, '0', STR_PAD_LEFT)]);
+            [$first, $last] = $names->person($i + 317);
+            $user = User::factory()->create(['name' => "$first $last", 'email' => "benevole$i@demo.test", 'password' => $password, 'phone' => $names->phone($i + 300)]);
             $profile = VolunteerProfile::create([
                 'user_id' => $user->id, 'edition_id' => $edition->id, 'status' => $i <= 26 ? 'approved' : 'applied', 'birth_date' => '1995-06-15',
                 'languages' => array_values(array_unique(['fr', 'ar', $i % 3 ? 'en' : 'es'])), 'skills' => [VolunteerProfile::SKILLS[$i % 6]],
-                'tshirt_size' => 'L', 'emergency_contact' => ['name' => 'Contact démo', 'phone' => '+212600000000'],
+                'tshirt_size' => 'L', 'emergency_contact' => ['name' => $names->person($i + 431)[0].' '.$last, 'phone' => $names->phone($i + 400)],
             ]);
             $group = $groups[$i % 4];
             $profile->shifts()->attach($group->shift_id);
@@ -137,7 +157,7 @@ class DemoSeeder extends Seeder
 
         foreach ($groups as $group) {
             $members = $group->members()->wherePivot('role', 'member')->get();
-            $group->tasks()->create(['title' => 'Installer le poste', 'description' => 'Tables, banderoles et signalétique.', 'priority' => 'high', 'starts_at' => $group->shift->starts_at, 'created_by' => $admin->id]);
+            $group->tasks()->create(['title' => 'Installer le poste', 'description' => 'Tables, barrières et panneaux. Photo du poste au responsable une fois prêt.', 'priority' => 'high', 'starts_at' => $group->shift->starts_at, 'created_by' => $admin->id]);
             $task = $group->tasks()->create(['title' => 'Vérifier le matériel', 'priority' => 'normal', 'status' => 'in_progress', 'created_by' => $admin->id]);
             $task->assignees()->attach($members->take(2)->pluck('id'));
             $group->tasks()->create(['title' => 'Ranger le poste', 'priority' => 'low', 'starts_at' => $group->shift->ends_at, 'created_by' => $admin->id]);
@@ -148,16 +168,16 @@ class DemoSeeder extends Seeder
         $general = ChatChannel::create(['type' => 'public', 'name' => ['fr' => 'Général', 'en' => 'General', 'es' => 'General', 'ar' => 'عام', 'ary' => 'عام']]);
         ChatChannel::create(['type' => 'public', 'name' => ['fr' => 'Questions et réponses', 'en' => 'Questions and answers', 'es' => 'Preguntas y respuestas', 'ar' => 'أسئلة وأجوبة', 'ary' => 'أسئلة وأجوبة']]);
         ChatChannel::create(['type' => 'announcement', 'name' => ['fr' => 'Annonces officielles', 'en' => 'Official announcements', 'es' => 'Anuncios oficiales', 'ar' => 'الإعلانات الرسمية', 'ary' => 'الإعلانات الرسمية']]);
-        $general->messages()->create(['user_id' => $admin->id, 'body' => 'Bienvenue dans la communauté de la Course des Deux Mers !']);
+        $general->messages()->create(['user_id' => $admin->id, 'body' => 'Bonjour à tous. Ce salon sert aux questions sur l\'organisation : retrait des dossards, parkings, consignes.']);
         BannedWord::create(['word' => 'spam']);
 
         // 5 publications
         $posts = app(PostService::class);
         foreach ([
-            ['type' => 'news', 'title' => ['fr' => 'Les inscriptions sont ouvertes', 'en' => 'Registration is open', 'ar' => 'التسجيل مفتوح'], 'body' => ['fr' => '<p>Choisissez votre course et inscrivez-vous en quelques minutes.</p>', 'en' => '<p>Pick your race and sign up in minutes.</p>', 'ar' => '<p>اختر سباقك وسجّل في دقائق.</p>'], 'targets' => [['target_type' => 'all']]],
-            ['type' => 'news', 'title' => ['fr' => 'Le parcours du semi-marathon dévoilé', 'en' => 'Half marathon course revealed'], 'body' => ['fr' => '<p>De l\'Atlantique à la Méditerranée, découvrez le parcours.</p>'], 'targets' => [['target_type' => 'all']]],
-            ['type' => 'news', 'title' => ['fr' => 'Merci à nos bénévoles'], 'body' => ['fr' => '<p>Votre groupe et vos tâches sont visibles dans l\'onglet Bénévoles.</p>'], 'targets' => [['target_type' => 'volunteers']]],
-            ['type' => 'sponsor', 'sponsor_name' => 'Sponsor Démo', 'title' => ['fr' => '-10 % sur votre équipement de course'], 'body' => ['fr' => '<p>Offre réservée aux inscrits.</p>'], 'link' => 'https://example.com', 'promo_code' => 'DEMO10', 'targets' => [['target_type' => 'all']]],
+            ['type' => 'news', 'title' => ['fr' => 'Inscriptions ouvertes jusqu\'au 10 avril', 'en' => 'Registration open until 10 April', 'ar' => 'التسجيل مفتوح حتى 10 أبريل'], 'body' => ['fr' => '<p>Le tarif early bird s\'arrête une semaine après l\'ouverture. Les courses enfants sont limitées à 500 places chacune.</p>', 'en' => '<p>Early bird pricing ends one week after opening. Kids races are limited to 500 places each.</p>', 'ar' => '<p>تنتهي تعرفة التسجيل المبكر بعد أسبوع من الافتتاح. سباقات الأطفال محدودة في 500 مكان لكل سباق.</p>'], 'targets' => [['target_type' => 'all']]],
+            ['type' => 'news', 'title' => ['fr' => 'Parcours du semi : du cap Malabata à la place des Nations', 'en' => 'Half marathon course: from Cape Malabata to Place des Nations'], 'body' => ['fr' => '<p>Départ boulevard Mohammed VI, passage par la corniche puis montée vers le centre-ville. Deux ravitaillements, au km 5 et au km 10, puis tous les 5 km.</p>', 'en' => '<p>Start on Boulevard Mohammed VI, along the seafront, then up to the city centre. Water at km 5 and km 10, then every 5 km.</p>'], 'targets' => [['target_type' => 'all']]],
+            ['type' => 'news', 'title' => ['fr' => 'Réunion des bénévoles le 10 avril'], 'body' => ['fr' => '<p>Rendez-vous à 18 h à la tente d\'accueil, place des Nations. Les responsables de groupe présenteront les postes et remettront les t-shirts.</p>'], 'targets' => [['target_type' => 'volunteers']]],
+            ['type' => 'sponsor', 'sponsor_name' => 'Partenaire équipement', 'title' => ['fr' => '-10 % sur les chaussures de course'], 'body' => ['fr' => '<p>Sur présentation de votre dossard numérique en magasin, jusqu\'au jour de la course.</p>'], 'link' => 'https://example.com', 'promo_code' => 'DEUXMERS10', 'targets' => [['target_type' => 'all']]],
             ['type' => 'alert', 'title' => ['fr' => 'Retrait des dossards : pensez à votre certificat médical', 'ar' => 'سحب أرقام الصدر: لا تنسَ شهادتك الطبية'], 'body' => ['fr' => 'Le certificat doit être validé avant le retrait.', 'ar' => 'يجب قبول الشهادة قبل السحب.'], 'expires_at' => now()->addDays(10), 'targets' => [['target_type' => 'race', 'target_id' => $races['semi']->ulid], ['target_type' => 'race', 'target_id' => $races['10km']->ulid]]],
         ] as $data) {
             $targets = $data['targets'];

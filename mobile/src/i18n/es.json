@@ -48,7 +48,8 @@
     "m": "m",
     "welcomeName": "Hola, {{name}}",
     "countdown": "Faltan {{days}} días",
-    "seeAll": "Ver todo"
+    "seeAll": "Ver todo",
+    "daysToGo": "días para la salida"
   },
   "races": {
     "title": "Carreras",
@@ -68,7 +69,8 @@
   },
   "community": {
     "title": "Comunidad",
-    "subtitle": "Vive la carrera en compañía"
+    "subtitle": "Vive la carrera en compañía",
+    "photoTitle": "Tánger, entre dos mares"
   },
   "volunteer": {
     "title": "Voluntarios",
@@ -353,7 +355,7 @@
     "invalid": "Código QR no reconocido",
     "queued": "Escaneo guardado en el teléfono",
     "bibTitle": "Recogida de dorsales",
-    "bibOk": "Kit entregado a {{name}} — dorsal {{bib}}",
+    "bibOk": "Kit entregado a {{name}} · dorsal {{bib}}",
     "unavailable": "El escaneo requiere la aplicación en el teléfono."
   },
   "attendance": {

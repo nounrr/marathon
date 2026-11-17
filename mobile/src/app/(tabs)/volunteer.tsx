@@ -20,7 +20,7 @@ import { AppText } from '@/components/ui/app-text';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Banner, EmptyState, ErrorState, Loading } from '@/components/ui/feedback';
-import { ListRow } from '@/components/ui/list-row';
+import { ListGroup, ListRow } from '@/components/ui/list-row';
 import { PageHeader } from '@/components/ui/page-header';
 import { PhotoBanner } from '@/components/ui/photo-banner';
 import { Screen } from '@/components/ui/screen';
@@ -44,7 +44,7 @@ export default function VolunteerScreen() {
   const points = useVolunteerPoints(active);
   const setStatus = useSetTaskStatus();
 
-  const header = <PageHeader title={t('volunteer.title')} subtitle={t('volunteer.subtitle')} />;
+  const header = <PageHeader title={t('volunteer.title')} />;
 
   if (token === null) {
     return (
@@ -53,7 +53,6 @@ export default function VolunteerScreen() {
           <AppText variant="title" color={palette.white}>
             {t('vol.applyTitle')}
           </AppText>
-          <AppText color={palette.white}>{t('volunteer.subtitle')}</AppText>
         </PhotoBanner>
         <AuthGate icon="hand-left-outline" body={t('vol.loginBody')} />
       </Screen>
@@ -82,7 +81,6 @@ export default function VolunteerScreen() {
         <AppText variant="title" color={palette.white}>
           {t('vol.applyTitle')}
         </AppText>
-        <AppText color={palette.white}>{t('volunteer.subtitle')}</AppText>
       </PhotoBanner>
       {status === undefined ? <VolunteerApplication /> : null}
       {status === 'applied' ? (
@@ -107,18 +105,21 @@ export default function VolunteerScreen() {
 
       {active ? (
         <>
-          {groups.data?.map((group) => (
-            <ListRow
-              key={group.id}
-              icon={group.my_role === 'lead' ? 'star' : 'people'}
-              tint={group.color}
-              title={group.name}
-              subtitle={`${group.zone ?? ''}${group.zone ? ' · ' : ''}${formatDateTime(group.shift.starts_at, locale)}`}
-              onPress={() =>
-                router.push({ pathname: '/volunteer/group/[id]', params: { id: group.id } })
-              }
-            />
-          ))}
+          {groups.data && groups.data.length > 0 ? (
+            <ListGroup>
+              {groups.data.map((group) => (
+                <ListRow
+                  key={group.id}
+                  icon={group.my_role === 'lead' ? 'star' : 'people'}
+                  title={group.name}
+                  subtitle={`${group.zone ?? ''}${group.zone ? ' · ' : ''}${formatDateTime(group.shift.starts_at, locale)}`}
+                  onPress={() =>
+                    router.push({ pathname: '/volunteer/group/[id]', params: { id: group.id } })
+                  }
+                />
+              ))}
+            </ListGroup>
+          ) : null}
 
           <AppText variant="subtitle" accessibilityRole="header">
             {t('vol.myTasks')}

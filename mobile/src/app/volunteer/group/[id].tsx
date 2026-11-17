@@ -20,7 +20,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Chips } from '@/components/ui/chips';
 import { Badge, Banner, ErrorState, Loading } from '@/components/ui/feedback';
-import { ListRow } from '@/components/ui/list-row';
+import { ListGroup, ListRow } from '@/components/ui/list-row';
 import { PageHeader } from '@/components/ui/page-header';
 import { Screen } from '@/components/ui/screen';
 import { TextField } from '@/components/ui/text-field';
@@ -175,16 +175,20 @@ export default function GroupScreen() {
         </Card>
       ))}
 
-      {group.chat_channel_id ? (
-        <ListRow
-          icon="chatbubbles"
-          tint={colors.accent}
-          title={t('group.chat')}
-          onPress={() =>
-            router.push({ pathname: '/chat/[id]', params: { id: group.chat_channel_id as string } })
-          }
-        />
-      ) : null}
+      <ListGroup>
+        {group.chat_channel_id ? (
+          <ListRow
+            icon="chatbubbles"
+            title={t('group.chat')}
+            onPress={() =>
+              router.push({
+                pathname: '/chat/[id]',
+                params: { id: group.chat_channel_id as string },
+              })
+            }
+          />
+        ) : null}
+      </ListGroup>
 
       {isLead ? (
         <>
@@ -200,22 +204,22 @@ export default function GroupScreen() {
               })}
             />
           ) : null}
-          <ListRow
-            icon="qr-code"
-            tint={colors.action}
-            title={t('group.scan')}
-            onPress={() =>
-              router.push({ pathname: '/volunteer/scan/[id]', params: { id: group.id } })
-            }
-          />
-          <ListRow
-            icon="list"
-            tint={colors.primary}
-            title={t('group.attendance')}
-            onPress={() =>
-              router.push({ pathname: '/volunteer/attendance/[id]', params: { id: group.id } })
-            }
-          />
+          <ListGroup>
+            <ListRow
+              icon="qr-code"
+              title={t('group.scan')}
+              onPress={() =>
+                router.push({ pathname: '/volunteer/scan/[id]', params: { id: group.id } })
+              }
+            />
+            <ListRow
+              icon="list"
+              title={t('group.attendance')}
+              onPress={() =>
+                router.push({ pathname: '/volunteer/attendance/[id]', params: { id: group.id } })
+              }
+            />
+          </ListGroup>
 
           <AppText variant="subtitle" accessibilityRole="header">
             {t('group.tasks')}
@@ -241,7 +245,7 @@ export default function GroupScreen() {
               />
               <Chips
                 multiple
-                label={`${t('task.assignees')} (${t('group.wholeGroup')} : —)`}
+                label={t('task.assignees')}
                 options={group.members.map((member) => ({ value: member.id, label: member.name }))}
                 value={assignees}
                 onChange={setAssignees}

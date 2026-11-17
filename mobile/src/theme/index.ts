@@ -61,6 +61,13 @@ export const latinFont = {
   bold: 'Inter_700Bold',
 } as const;
 
+/** Police de titres condensée, dans l'esprit du logo (titres, distances, numéros). */
+export const displayFont = {
+  semibold: 'BarlowCondensed_600SemiBold',
+  bold: 'BarlowCondensed_700Bold',
+  extrabold: 'BarlowCondensed_800ExtraBold',
+} as const;
+
 export const arabicFont = {
   regular: 'IBMPlexSansArabic_400Regular',
   bold: 'IBMPlexSansArabic_700Bold',

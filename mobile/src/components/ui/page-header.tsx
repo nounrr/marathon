@@ -58,12 +58,17 @@ export function PageHeader({ title, subtitle, eyebrow, large, back, children }: 
 
         <View style={styles.text}>
           {eyebrow ? (
-            <AppText variant="label" color={colors.action} numberOfLines={1}>
+            <AppText variant="caption" muted numberOfLines={1}>
               {eyebrow}
             </AppText>
           ) : null}
           {large ? null : (
-            <AppText variant="subtitle" numberOfLines={1} accessibilityRole="header">
+            <AppText
+              variant="title"
+              numberOfLines={1}
+              accessibilityRole="header"
+              style={styles.title}
+            >
               {title}
             </AppText>
           )}
@@ -103,5 +108,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   text: { flex: 1, justifyContent: 'center', gap: 1 },
+  title: { fontSize: 22, lineHeight: 26 },
   trailing: { flexShrink: 0 },
 });

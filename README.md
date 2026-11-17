@@ -46,7 +46,7 @@ Données de démonstration (une édition, 4 courses, 50 coureurs, 30 bénévoles
 ./vendor/bin/sail artisan db:seed --class=DemoSeeder
 ```
 
-Comptes de démonstration (mot de passe `DEMO_PASSWORD`, par défaut `password`) : `admin@demo.test` (super admin),
+Comptes de démonstration (mot de passe `DEMO_PASSWORD`, par défaut `password`), avec des noms marocains réalistes : `admin@demo.test` (super admin),
 `coureur1@demo.test` à `coureur50@demo.test` (les 10 premiers ont un enfant inscrit), `benevole1@demo.test` à
 `benevole30@demo.test` (`benevole1` à `benevole4` sont responsables de groupe).
 

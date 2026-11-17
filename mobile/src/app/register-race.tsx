@@ -297,7 +297,7 @@ export default function RegisterRaceScreen() {
                     : participant.first_name;
                   return {
                     value: participant.id,
-                    label: reason === 'reg.notEligible' ? `${name} — ${t(reason)}` : name,
+                    label: reason === 'reg.notEligible' ? `${name} (${t(reason)})` : name,
                     disabled: reason === 'reg.notEligible',
                   };
                 })}
@@ -346,7 +346,7 @@ export default function RegisterRaceScreen() {
                   {complete && !open ? (
                     <Pressable
                       accessibilityRole="button"
-                      accessibilityLabel={`${t('common.edit')} — ${participant.first_name}`}
+                      accessibilityLabel={`${t('common.edit')} : ${participant.first_name}`}
                       onPress={() => setEditing(participant.id)}
                       hitSlop={8}
                       style={styles.edit}
@@ -393,7 +393,7 @@ export default function RegisterRaceScreen() {
               <Card key={`${line.raceId}-${line.participantId}`} style={styles.card}>
                 <TextField
                   ltr
-                  label={`${t('reg.targetTime')} — ${raceById.get(line.raceId)?.name ?? ''} (${participantById.get(line.participantId)?.first_name ?? ''})`}
+                  label={`${t('reg.targetTime')}, ${raceById.get(line.raceId)?.name ?? ''} (${participantById.get(line.participantId)?.first_name ?? ''})`}
                   placeholder="1:55"
                   value={line.targetTime}
                   onChangeText={(value) =>
@@ -418,7 +418,7 @@ export default function RegisterRaceScreen() {
 
             return (
               <Card key={`${line.raceId}-${line.participantId}`} style={styles.card}>
-                <AppText variant="subtitle">{`${participant.first_name} — ${race.name}`}</AppText>
+                <AppText variant="subtitle">{`${participant.first_name}, ${race.name}`}</AppText>
                 <Chips
                   label={t('reg.tshirt')}
                   options={(race.is_kids ? KID_SIZES : ADULT_SIZES).map((size) => ({
@@ -515,7 +515,7 @@ export default function RegisterRaceScreen() {
             {lines.map((line) => (
               <View key={`${line.raceId}-${line.participantId}`} style={styles.rowBetween}>
                 <AppText style={styles.flex}>
-                  {`${participantById.get(line.participantId)?.first_name ?? ''} — ${raceById.get(line.raceId)?.name ?? ''}`}
+                  {`${participantById.get(line.participantId)?.first_name ?? ''}, ${raceById.get(line.raceId)?.name ?? ''}`}
                 </AppText>
                 <AppText style={styles.bold}>{formatMoney(linePrice(line), locale)}</AppText>
               </View>

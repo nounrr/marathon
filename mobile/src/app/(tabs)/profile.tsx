@@ -10,12 +10,12 @@ import { LanguagePicker } from '@/components/language-picker';
 import { AppText } from '@/components/ui/app-text';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/feedback';
-import { ListRow } from '@/components/ui/list-row';
+import { ListGroup, ListRow } from '@/components/ui/list-row';
 import { PageHeader } from '@/components/ui/page-header';
 import { Screen } from '@/components/ui/screen';
 import { useAuth } from '@/stores/auth';
 import { useSettings } from '@/stores/settings';
-import { colors, spacing } from '@/theme';
+import { spacing } from '@/theme';
 
 export default function ProfileScreen() {
   const { t } = useTranslation();
@@ -40,11 +40,10 @@ export default function ProfileScreen() {
       {token === null ? (
         <AuthGate icon="person-circle-outline" body={t('profile.guestBody')} />
       ) : (
-        <>
+        <ListGroup>
           {user && !user.email_verified ? (
             <ListRow
               icon="mail-unread"
-              tint={colors.highlight}
               title={t('profile.emailNotVerified')}
               subtitle={t('auth.verify')}
               onPress={() => router.push('/verify')}
@@ -52,13 +51,11 @@ export default function ProfileScreen() {
           ) : null}
           <ListRow
             icon="ticket"
-            tint={colors.action}
             title={t('profile.myRegistrations')}
             onPress={() => router.push('/registrations')}
           />
           <ListRow
             icon="people"
-            tint={colors.accent}
             title={t('profile.myParticipants')}
             onPress={() => router.push('/participants')}
           />
@@ -81,12 +78,11 @@ export default function ProfileScreen() {
           {isStaff ? (
             <ListRow
               icon="qr-code"
-              tint={colors.accent}
               title={t('profile.scanBibs')}
               onPress={() => router.push('/staff/scan-bib')}
             />
           ) : null}
-        </>
+        </ListGroup>
       )}
 
       <Card style={styles.card}>
@@ -100,20 +96,21 @@ export default function ProfileScreen() {
         </AppText>
       </Card>
 
-      {token !== null ? (
+      <ListGroup>
         <ListRow
-          danger
-          icon="log-out"
-          title={t('profile.logout')}
-          onPress={() => logout.mutate()}
+          icon="images-outline"
+          title={t('profile.photoCredits')}
+          onPress={() => router.push('/credits')}
         />
-      ) : null}
-
-      <ListRow
-        icon="images-outline"
-        title={t('profile.photoCredits')}
-        onPress={() => router.push('/credits')}
-      />
+        {token !== null ? (
+          <ListRow
+            danger
+            icon="log-out"
+            title={t('profile.logout')}
+            onPress={() => logout.mutate()}
+          />
+        ) : null}
+      </ListGroup>
 
       <AppText variant="caption" muted style={styles.version}>
         {t('profile.version', { version: Constants.expoConfig?.version ?? '1.0.0' })}

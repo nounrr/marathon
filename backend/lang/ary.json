@@ -97,7 +97,7 @@
   "chat.urgent_group_only": "الميساج المستعجل كيتصيفط غير في صالون المجموعة.",
   "push.chat_message.title": ":group",
   "push.chat_message.body": ":name: :text",
-  "push.chat_urgent.title": "مستعجل — :group",
+  "push.chat_urgent.title": "مستعجل: :group",
   "push.chat_urgent.body": ":name: :text",
   "push.bib_pickup.title": "غدا تاخد الدوسار",
   "push.bib_pickup.body": "وري الكود QR ديال الدوسار من التطبيق."

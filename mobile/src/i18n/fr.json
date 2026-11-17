@@ -48,7 +48,8 @@
     "m": "m",
     "welcomeName": "Bienvenue, {{name}}",
     "countdown": "J-{{days}}",
-    "seeAll": "Tout voir"
+    "seeAll": "Tout voir",
+    "daysToGo": "jours avant le départ"
   },
   "races": {
     "title": "Courses",
@@ -68,7 +69,8 @@
   },
   "community": {
     "title": "Communauté",
-    "subtitle": "Vivez la course ensemble"
+    "subtitle": "Vivez la course ensemble",
+    "photoTitle": "Tanger, entre deux mers"
   },
   "volunteer": {
     "title": "Bénévoles",
@@ -353,7 +355,7 @@
     "invalid": "QR code non reconnu",
     "queued": "Scan gardé sur le téléphone",
     "bibTitle": "Retrait des dossards",
-    "bibOk": "Kit remis à {{name}} — dossard {{bib}}",
+    "bibOk": "Kit remis à {{name}} · dossard {{bib}}",
     "unavailable": "Le scan demande l'application sur téléphone."
   },
   "attendance": {
