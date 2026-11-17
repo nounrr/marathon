@@ -109,6 +109,12 @@ export default function ProfileScreen() {
         />
       ) : null}
 
+      <ListRow
+        icon="images-outline"
+        title={t('profile.photoCredits')}
+        onPress={() => router.push('/credits')}
+      />
+
       <AppText variant="caption" muted style={styles.version}>
         {t('profile.version', { version: Constants.expoConfig?.version ?? '1.0.0' })}
       </AppText>

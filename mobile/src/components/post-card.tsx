@@ -158,8 +158,14 @@ function SponsorBanner({ post, label }: { post: Post; label: string }) {
 }
 
 const styles = StyleSheet.create({
-  card: { backgroundColor: colors.surface, borderRadius: radius.lg, overflow: 'hidden' },
-  sponsor: { borderWidth: 1.5, borderColor: colors.highlight },
+  card: {
+    backgroundColor: colors.surface,
+    borderRadius: radius.lg,
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
+  sponsor: { borderColor: colors.action },
   pressed: { opacity: 0.85 },
   image: { width: '100%', aspectRatio: 16 / 9 },
   body: { padding: spacing.md, gap: spacing.sm },

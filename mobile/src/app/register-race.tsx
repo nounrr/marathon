@@ -263,7 +263,7 @@ export default function RegisterRaceScreen() {
                 accessibilityLabel={race.name}
                 onPress={() => cart.toggleRace(race.id)}
               >
-                <RaceSummary race={race} selected={cart.raceIds.includes(race.id)} />
+                <RaceSummary compact race={race} selected={cart.raceIds.includes(race.id)} />
               </Pressable>
             ))}
         </>

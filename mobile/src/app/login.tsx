@@ -10,9 +10,12 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Banner } from '@/components/ui/feedback';
 import { PageHeader } from '@/components/ui/page-header';
+import { AppText } from '@/components/ui/app-text';
+import { PhotoBanner } from '@/components/ui/photo-banner';
 import { Screen } from '@/components/ui/screen';
 import { TextField } from '@/components/ui/text-field';
-import { spacing } from '@/theme';
+import { palette, spacing } from '@/theme';
+import { photos } from '@/theme/photos';
 
 type Form = { email: string; password: string };
 
@@ -36,9 +39,12 @@ export default function LoginScreen() {
   );
 
   return (
-    <Screen
-      header={<PageHeader back title={t('auth.loginTitle')} subtitle={t('auth.loginSubtitle')} />}
-    >
+    <Screen header={<PageHeader back title={t('auth.loginTitle')} />}>
+      <PhotoBanner source={photos.coast} height={140}>
+        <AppText variant="subtitle" color={palette.white}>
+          {t('auth.loginSubtitle')}
+        </AppText>
+      </PhotoBanner>
       <Card style={{ padding: spacing.lg, gap: spacing.md }}>
         {login.isError ? <Banner tone="danger">{errorMessage(login.error, t)}</Banner> : null}
         <Controller
@@ -79,7 +85,7 @@ export default function LoginScreen() {
         <Button variant="outline" label={t('auth.forgot')} onPress={() => router.push('/forgot')} />
       </Card>
       <Button
-        variant="primary"
+        variant="ghost"
         label={`${t('auth.noAccount')} ${t('auth.createAccount')}`}
         onPress={() => router.replace('/register')}
       />

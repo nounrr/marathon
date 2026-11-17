@@ -1,4 +1,11 @@
 import {
+  Inter_400Regular,
+  Inter_500Medium,
+  Inter_600SemiBold,
+  Inter_700Bold,
+  Inter_800ExtraBold,
+} from '@expo-google-fonts/inter';
+import {
   IBMPlexSansArabic_400Regular,
   IBMPlexSansArabic_700Bold,
 } from '@expo-google-fonts/ibm-plex-sans-arabic';
@@ -63,6 +70,11 @@ export default function RootLayout() {
   const locale = useSettings((state) => state.locale);
   const restored = useAuth((state) => state.restored);
   const [fontsLoaded, fontError] = useFonts({
+    Inter_400Regular,
+    Inter_500Medium,
+    Inter_600SemiBold,
+    Inter_700Bold,
+    Inter_800ExtraBold,
     IBMPlexSansArabic_400Regular,
     IBMPlexSansArabic_700Bold,
   });
@@ -87,7 +99,7 @@ export default function RootLayout() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <StatusBar style="light" />
+      <StatusBar style="dark" />
       <Session />
       {/* Sur le web, « dir » et « lang » donnent le sens de lecture à react-native-web
           (sur iOS et Android, c'est I18nManager.forceRTL qui s'en charge). */}

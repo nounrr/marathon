@@ -80,7 +80,7 @@ export function TaskItem({ task, onToggle, onPress }: Props) {
             }
             label={t(`task.status.${task.status}`)}
           />
-          {task.priority === 'high' ? <Badge tone="danger" label={t('task.high')} /> : null}
+          {task.priority === 'high' ? <Badge tone="warning" label={t('task.high')} /> : null}
           {task.starts_at ? (
             <AppText variant="caption" muted>
               {formatTime(task.starts_at, locale)}

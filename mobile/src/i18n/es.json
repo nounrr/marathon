@@ -46,7 +46,9 @@
     "raceKids": "Carrera infantil",
     "km": "km",
     "m": "m",
-    "welcomeName": "Hola, {{name}}"
+    "welcomeName": "Hola, {{name}}",
+    "countdown": "Faltan {{days}} días",
+    "seeAll": "Ver todo"
   },
   "races": {
     "title": "Carreras",
@@ -88,7 +90,8 @@
     "account": "Mi cuenta",
     "logout": "Cerrar sesión",
     "emailNotVerified": "Correo no verificado",
-    "scanBibs": "Escanear dorsales (recogida)"
+    "scanBibs": "Escanear dorsales (recogida)",
+    "photoCredits": "Créditos de fotos"
   },
   "errors": {
     "network": "Sin conexión. Comprueba tu red.",

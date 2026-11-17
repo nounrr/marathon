@@ -49,3 +49,13 @@ it('vérifie un code promo', function () {
     $this->postJson('/api/v1/promo-codes/check', ['code' => 'FINI'])->assertUnprocessable();
     $this->postJson('/api/v1/promo-codes/check', [])->assertUnprocessable();
 });
+
+it('renvoie la photo de la course choisie par l\'admin', function () {
+    $race = Race::factory()->create(['image_path' => 'races/semi.jpg']);
+    Race::factory()->for($race->edition)->create();
+
+    $images = collect($this->getJson('/api/v1/races')->assertOk()->json('data'))->pluck('image_url', 'id');
+
+    expect($images[$race->ulid])->toEndWith('/storage/races/semi.jpg')
+        ->and($images->filter()->count())->toBe(1);
+});

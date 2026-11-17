@@ -22,12 +22,14 @@ import { Card } from '@/components/ui/card';
 import { Banner, EmptyState, ErrorState, Loading } from '@/components/ui/feedback';
 import { ListRow } from '@/components/ui/list-row';
 import { PageHeader } from '@/components/ui/page-header';
+import { PhotoBanner } from '@/components/ui/photo-banner';
 import { Screen } from '@/components/ui/screen';
 import { openLink } from '@/lib/files';
 import { formatDateTime } from '@/lib/format';
 import { useAuth } from '@/stores/auth';
 import { useSettings } from '@/stores/settings';
 import { colors, palette, radius, spacing } from '@/theme';
+import { photos } from '@/theme/photos';
 
 export default function VolunteerScreen() {
   const { t } = useTranslation();
@@ -47,6 +49,12 @@ export default function VolunteerScreen() {
   if (token === null) {
     return (
       <Screen header={header}>
+        <PhotoBanner source={photos.volunteers} height={150}>
+          <AppText variant="title" color={palette.white}>
+            {t('vol.applyTitle')}
+          </AppText>
+          <AppText color={palette.white}>{t('volunteer.subtitle')}</AppText>
+        </PhotoBanner>
         <AuthGate icon="hand-left-outline" body={t('vol.loginBody')} />
       </Screen>
     );
@@ -70,6 +78,12 @@ export default function VolunteerScreen() {
 
   return (
     <Screen header={header}>
+      <PhotoBanner source={photos.volunteers} height={150}>
+        <AppText variant="title" color={palette.white}>
+          {t('vol.applyTitle')}
+        </AppText>
+        <AppText color={palette.white}>{t('volunteer.subtitle')}</AppText>
+      </PhotoBanner>
       {status === undefined ? <VolunteerApplication /> : null}
       {status === 'applied' ? (
         <Card>

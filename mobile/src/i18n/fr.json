@@ -46,7 +46,9 @@
     "raceKids": "Course enfants",
     "km": "km",
     "m": "m",
-    "welcomeName": "Bienvenue, {{name}}"
+    "welcomeName": "Bienvenue, {{name}}",
+    "countdown": "J-{{days}}",
+    "seeAll": "Tout voir"
   },
   "races": {
     "title": "Courses",
@@ -88,7 +90,8 @@
     "account": "Mon compte",
     "logout": "Se déconnecter",
     "emailNotVerified": "Email non vérifié",
-    "scanBibs": "Scanner les dossards (retrait)"
+    "scanBibs": "Scanner les dossards (retrait)",
+    "photoCredits": "Crédits photos"
   },
   "errors": {
     "network": "Pas de connexion. Vérifiez votre réseau.",

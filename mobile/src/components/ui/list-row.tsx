@@ -2,13 +2,14 @@ import { Ionicons } from '@expo/vector-icons';
 import type { ComponentProps, ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { colors, radius, shadow, spacing } from '@/theme';
+import { colors, radius, spacing } from '@/theme';
 
 import { AppText } from './app-text';
 import { DirectionalIcon } from './directional-icon';
 
 type Props = {
   icon?: ComponentProps<typeof Ionicons>['name'];
+  /** Conservé pour compatibilité : toutes les icônes sont bleues, sauf les actions destructives. */
   tint?: string;
   title: string;
   subtitle?: string;
@@ -17,42 +18,40 @@ type Props = {
   danger?: boolean;
 };
 
-/** Ligne de liste : icône, titre, sous-titre et chevron si elle ouvre un écran. */
-export function ListRow({
-  icon,
-  tint = colors.primary,
-  title,
-  subtitle,
-  trailing,
-  onPress,
-  danger,
-}: Props) {
+/** Ligne de liste sobre : icône bleue sur fond bleu clair, titre, sous-titre, chevron. */
+export function ListRow({ icon, title, subtitle, trailing, onPress, danger }: Props) {
+  const tone = danger ? colors.danger : colors.primary;
   const content = (
     <>
       {icon ? (
-        <View style={[styles.icon, { backgroundColor: danger ? colors.danger : tint }]}>
-          <Ionicons name={icon} size={20} color={colors.onPrimary} />
+        <View
+          style={[
+            styles.icon,
+            { backgroundColor: danger ? colors.dangerSoft : colors.primarySoft },
+          ]}
+        >
+          <Ionicons name={icon} size={20} color={tone} />
         </View>
       ) : null}
       <View style={styles.text}>
-        <AppText variant="subtitle" color={danger ? colors.danger : undefined}>
+        <AppText variant="subtitle" color={danger ? colors.danger : undefined} style={styles.title}>
           {title}
         </AppText>
         {subtitle ? (
-          <AppText variant="caption" muted>
+          <AppText variant="caption" muted numberOfLines={2}>
             {subtitle}
           </AppText>
         ) : null}
       </View>
       {trailing}
       {onPress && !trailing ? (
-        <DirectionalIcon name="chevron-forward" size={20} color={colors.textMuted} />
+        <DirectionalIcon name="chevron-forward" size={18} color={colors.textMuted} />
       ) : null}
     </>
   );
 
   if (!onPress) {
-    return <View style={[styles.row, shadow]}>{content}</View>;
+    return <View style={styles.row}>{content}</View>;
   }
 
   return (
@@ -60,7 +59,7 @@ export function ListRow({
       accessibilityRole="button"
       accessibilityLabel={subtitle ? `${title}, ${subtitle}` : title}
       onPress={onPress}
-      style={({ pressed }) => [styles.row, shadow, pressed && styles.pressed]}
+      style={({ pressed }) => [styles.row, pressed && styles.pressed]}
     >
       {content}
     </Pressable>
@@ -75,10 +74,12 @@ const styles = StyleSheet.create({
     gap: spacing.md,
     backgroundColor: colors.surface,
     borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: colors.border,
     paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm + 2,
+    paddingVertical: spacing.sm + 4,
   },
-  pressed: { opacity: 0.8 },
+  pressed: { backgroundColor: colors.background },
   icon: {
     width: 40,
     height: 40,
@@ -86,5 +87,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  text: { flex: 1 },
+  text: { flex: 1, gap: 2 },
+  title: { fontSize: 16 },
 });

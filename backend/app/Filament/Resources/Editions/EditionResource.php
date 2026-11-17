@@ -10,6 +10,7 @@ use BackedEnum;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Resources\Resource;
@@ -52,6 +53,8 @@ class EditionResource extends Resource
             DatePicker::make('starts_on')->label('Début')->required(),
             DatePicker::make('ends_on')->label('Fin')->required()->afterOrEqual('starts_on'),
             TextInput::make('timezone')->label('Fuseau horaire')->default('Africa/Casablanca')->required(),
+            FileUpload::make('image_path')->label('Photo d\'accueil (format paysage)')->image()->disk('public')
+                ->directory('editions')->maxSize(3072)->imageEditor(),
             Toggle::make('is_current')->label('Édition en cours'),
         ]);
     }

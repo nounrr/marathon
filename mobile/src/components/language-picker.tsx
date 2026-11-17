@@ -46,8 +46,8 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: spacing.md,
     borderRadius: radius.md,
-    borderWidth: 1.5,
+    borderWidth: 1,
     borderColor: colors.border,
   },
-  selected: { borderColor: colors.accent, backgroundColor: 'rgba(19, 163, 168, 0.08)' },
+  selected: { borderColor: colors.primary, backgroundColor: colors.primarySoft },
 });

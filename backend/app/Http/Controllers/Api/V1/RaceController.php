@@ -11,6 +11,7 @@ use App\Services\WaitlistService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Support\Facades\Storage;
 
 class RaceController extends Controller
 {
@@ -32,6 +33,7 @@ class RaceController extends Controller
             'ends_on' => $edition->ends_on->toDateString(),
             'venue' => $edition->venue,
             'timezone' => $edition->timezone,
+            'image_url' => $edition->image_path ? Storage::disk('public')->url($edition->image_path) : null,
         ]]);
     }
 

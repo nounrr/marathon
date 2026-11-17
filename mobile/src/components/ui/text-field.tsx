@@ -2,7 +2,7 @@ import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
 
 import { isRtlLocale } from '@/i18n/locales';
 import { useSettings } from '@/stores/settings';
-import { arabicFont, colors, fontSize, radius, spacing } from '@/theme';
+import { arabicFont, colors, fontSize, latinFont, radius, spacing } from '@/theme';
 
 import { AppText } from './app-text';
 
@@ -27,7 +27,7 @@ export function TextField({ label, error, hint, ltr, style, ...rest }: Props) {
         placeholderTextColor={colors.textMuted}
         style={[
           styles.input,
-          rtl && !ltr && { fontFamily: arabicFont.regular },
+          { fontFamily: rtl && !ltr ? arabicFont.regular : latinFont.regular },
           ltr && styles.ltr,
           error ? styles.inputError : null,
           style,
@@ -49,11 +49,11 @@ export function TextField({ label, error, hint, ltr, style, ...rest }: Props) {
 
 const styles = StyleSheet.create({
   wrapper: { gap: spacing.xs },
-  label: { fontWeight: '600' },
+  label: { fontWeight: '600', color: colors.text },
   input: {
     minHeight: 52,
     borderRadius: radius.md,
-    borderWidth: 1.5,
+    borderWidth: 1,
     borderColor: colors.border,
     backgroundColor: colors.surface,
     paddingHorizontal: spacing.md,

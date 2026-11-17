@@ -31,6 +31,7 @@ use Spatie\Translatable\HasTranslations;
  * @property Carbon $registration_opens_at
  * @property Carbon $registration_closes_at
  * @property bool $is_kids
+ * @property string|null $image_path
  * @property bool $requires_certificate
  * @property array<array-key, mixed>|null $options
  * @property int $transfer_fee_cents

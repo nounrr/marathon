@@ -16,7 +16,7 @@ import { useSettings } from '@/stores/settings';
 import { spacing } from '@/theme';
 
 const TONE = { present: 'success', absent: 'danger', left: 'info' } as const;
-const COVERAGE_TONE = { green: 'success', orange: 'warning', red: 'danger' } as const;
+const COVERAGE_TONE = { green: 'success', orange: 'warning', red: 'warning' } as const;
 
 /** Présences du groupe : qui est là, qui manque. */
 export default function AttendanceScreen() {

@@ -38,6 +38,8 @@ export type Race = {
   min_age: number;
   max_age: number | null;
   is_kids: boolean;
+  /** Photo importée par l'admin ; sinon, photo par défaut de l'app. */
+  image_url: string | null;
   capacity: number;
   remaining: number;
   is_full: boolean;

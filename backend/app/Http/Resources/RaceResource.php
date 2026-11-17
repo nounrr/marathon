@@ -5,6 +5,7 @@ namespace App\Http\Resources;
 use App\Models\Race;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Storage;
 
 /**
  * @mixin Race
@@ -28,6 +29,8 @@ class RaceResource extends JsonResource
             'min_age' => $this->min_age,
             'max_age' => $this->max_age,
             'is_kids' => $this->is_kids,
+            // Photo choisie par l'admin ; sans elle, l'app affiche une photo par défaut.
+            'image_url' => $this->image_path ? Storage::disk('public')->url($this->image_path) : null,
             'capacity' => $this->capacity,
             'remaining' => $remaining,
             'is_full' => $remaining === 0,

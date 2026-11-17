@@ -11,6 +11,7 @@ use BackedEnum;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\DateTimePicker;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -58,6 +59,8 @@ class RaceResource extends Resource
                 DateTimePicker::make('starts_at')->label('Départ')->required(),
                 Toggle::make('is_kids')->label('Course enfants'),
                 Toggle::make('requires_certificate')->label('Certificat médical obligatoire')->default(true),
+                FileUpload::make('image_path')->label('Photo de la course (format paysage)')->image()->disk('public')
+                    ->directory('races')->maxSize(3072)->imageEditor()->columnSpanFull(),
             ]),
             Section::make('Inscriptions')->columns(3)->columnSpanFull()->schema([
                 TextInput::make('capacity')->label('Quota de places')->numeric()->required(),

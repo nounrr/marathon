@@ -1,0 +1,51 @@
+[
+  {
+    "key": "hero",
+    "description": "Phare du cap Spartel, Tanger",
+    "artist": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Faro_del_cabo_Espartel,_Marruecos,_2015-12-11,_DD_02.JPG"
+  },
+  {
+    "key": "coast",
+    "description": "Cap Spartel, Tanger",
+    "artist": "Ideophagous",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cap_Spartel_4.jpg"
+  },
+  {
+    "key": "tenk",
+    "description": "Corniche de Tanger",
+    "artist": "HaannaaH 1 100",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Paseo_Marítimo_Tánger_Enero.jpg"
+  },
+  {
+    "key": "half",
+    "description": "Coureurs (marathon de Berlin 2015)",
+    "artist": "Denis Barthel",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Berlin-Marathon_2015_Runners_14.jpg"
+  },
+  {
+    "key": "kids",
+    "description": "Départ d'une course d'enfants",
+    "artist": "SAgbley",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Running_1.jpg"
+  },
+  {
+    "key": "volunteers",
+    "description": "Bénévole à un ravitaillement",
+    "artist": "U.S. Navy (Nicholas Tenorio)",
+    "license": "Domaine public",
+    "source": "https://commons.wikimedia.org/wiki/File:Team_Souda_supports_Crete_Marathon_(8349591).jpg"
+  },
+  {
+    "key": "community",
+    "description": "Vue sur la baie de Tanger",
+    "artist": "Herbert wie",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Panorama_Tanger_Bay_Tangier_Marokko.jpg"
+  }
+]

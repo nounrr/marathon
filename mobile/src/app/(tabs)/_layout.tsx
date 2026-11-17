@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { isRtlLocale } from '@/i18n/locales';
 import { useSettings } from '@/stores/settings';
-import { arabicFont, colors } from '@/theme';
+import { arabicFont, colors, latinFont } from '@/theme';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
@@ -43,7 +43,7 @@ export default function TabsLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: colors.action,
+        tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.textMuted,
         tabBarStyle: {
           backgroundColor: colors.surface,
@@ -54,7 +54,7 @@ export default function TabsLayout() {
         },
         tabBarLabelStyle: rtl
           ? { fontFamily: arabicFont.regular, fontSize: 11, lineHeight: 20 }
-          : undefined,
+          : { fontFamily: latinFont.medium, fontSize: 10, letterSpacing: -0.2 },
       }}
     >
       {TABS.map((tab) => (
@@ -68,7 +68,7 @@ export default function TabsLayout() {
                 <Ionicons
                   name={focused ? tab.iconFocused : tab.icon}
                   size={22}
-                  color={focused ? colors.action : colors.textMuted}
+                  color={focused ? colors.primary : colors.textMuted}
                 />
               </View>
             ),
@@ -87,5 +87,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  iconFocused: { backgroundColor: 'rgba(228, 87, 46, 0.12)' },
+  iconFocused: {},
 });

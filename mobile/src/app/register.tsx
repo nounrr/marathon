@@ -11,10 +11,13 @@ import { Card } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Banner } from '@/components/ui/feedback';
 import { PageHeader } from '@/components/ui/page-header';
+import { AppText } from '@/components/ui/app-text';
+import { PhotoBanner } from '@/components/ui/photo-banner';
 import { Screen } from '@/components/ui/screen';
 import { TextField } from '@/components/ui/text-field';
 import { useSettings } from '@/stores/settings';
-import { spacing } from '@/theme';
+import { palette, spacing } from '@/theme';
+import { photos } from '@/theme/photos';
 
 type Form = {
   first_name: string;
@@ -89,11 +92,12 @@ export default function RegisterScreen() {
   );
 
   return (
-    <Screen
-      header={
-        <PageHeader back title={t('auth.createAccount')} subtitle={t('auth.registerSubtitle')} />
-      }
-    >
+    <Screen header={<PageHeader back title={t('auth.createAccount')} />}>
+      <PhotoBanner source={photos.coast} height={140}>
+        <AppText variant="subtitle" color={palette.white}>
+          {t('auth.registerSubtitle')}
+        </AppText>
+      </PhotoBanner>
       <Card style={{ padding: spacing.lg, gap: spacing.md }}>
         {register.isError && Object.keys(fieldErrors(register.error)).length === 0 ? (
           <Banner tone="danger">{errorMessage(register.error, t)}</Banner>
@@ -144,7 +148,7 @@ export default function RegisterScreen() {
         />
       </Card>
       <Button
-        variant="primary"
+        variant="ghost"
         label={`${t('auth.haveAccount')} ${t('auth.login')}`}
         onPress={() => router.replace('/login')}
       />

@@ -46,7 +46,9 @@
     "raceKids": "سباق الأطفال",
     "km": "كلم",
     "m": "م",
-    "welcomeName": "مرحبًا {{name}}"
+    "welcomeName": "مرحبًا {{name}}",
+    "countdown": "باقي {{days}} يوم",
+    "seeAll": "عرض الكل"
   },
   "races": {
     "title": "السباقات",
@@ -88,7 +90,8 @@
     "account": "حسابي",
     "logout": "تسجيل الخروج",
     "emailNotVerified": "البريد غير مؤكد",
-    "scanBibs": "مسح أرقام الصدر (السحب)"
+    "scanBibs": "مسح أرقام الصدر (السحب)",
+    "photoCredits": "حقوق الصور"
   },
   "errors": {
     "network": "لا يوجد اتصال. تحقق من الشبكة.",

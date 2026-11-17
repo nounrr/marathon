@@ -31,7 +31,7 @@ import { useRealtime } from '@/lib/realtime';
 import { useSettings } from '@/stores/settings';
 import { colors, radius, spacing } from '@/theme';
 
-const COVERAGE_TONE = { green: 'success', orange: 'warning', red: 'danger' } as const;
+const COVERAGE_TONE = { green: 'success', orange: 'warning', red: 'warning' } as const;
 
 /** Mon groupe : poste, créneau, rendez-vous, responsable, membres, tâches ; outils du responsable. */
 export default function GroupScreen() {

@@ -1,4 +1,4 @@
-import { LinearGradient } from 'expo-linear-gradient';
+import { Image } from 'expo-image';
 import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -14,7 +14,6 @@ import {
 } from '@/api/races';
 import type { LocalFile } from '@/api/types';
 import { CertificatePicker } from '@/components/certificate-picker';
-import { raceGradient } from '@/components/race-summary';
 import { AppText } from '@/components/ui/app-text';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -27,7 +26,7 @@ import { useRequireAuth } from '@/hooks/use-require-auth';
 import { openLink } from '@/lib/files';
 import { formatDateTime, formatMoney } from '@/lib/format';
 import { useSettings } from '@/stores/settings';
-import { colors, palette, radius, spacing } from '@/theme';
+import { colors, palette, radius, shadow, spacing } from '@/theme';
 
 import { STATUS_TONES } from './index';
 
@@ -64,66 +63,67 @@ export default function RegistrationScreen() {
     <Screen
       header={<PageHeader back title={t('regs.bibTitle')} subtitle={registration.race.name} />}
     >
-      <LinearGradient
-        colors={raceGradient(registration.race)}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
-        style={styles.bib}
-      >
-        <View style={styles.bibTop}>
+      {/* Dossard : bandeau bleu avec le logo, numéro, sas, QR code (gardé hors ligne). */}
+      <View style={[styles.bib, shadow]}>
+        <View style={styles.bibBand}>
+          <Image source={LOGO} style={styles.bibLogo} contentFit="contain" />
           <View style={styles.flex}>
-            <AppText variant="subtitle" color={palette.white}>
-              {`${registration.participant.first_name} ${registration.participant.last_name}`}
+            <AppText variant="subtitle" color={palette.white} numberOfLines={1}>
+              {registration.race.name}
             </AppText>
             <AppText variant="caption" color={palette.white}>
               {formatDateTime(registration.race.starts_at, locale)}
             </AppText>
           </View>
-          <Badge
-            tone={STATUS_TONES[registration.status]}
-            label={t(`regs.status.${registration.status}`)}
-          />
         </View>
-        <View style={styles.number}>
-          {registration.bib_number !== null ? (
-            <AppText style={styles.numberText} color={colors.primary}>
-              {registration.bib_number}
+        <View style={styles.bibBody}>
+          <View style={styles.bibTop}>
+            <AppText variant="subtitle" style={styles.flex}>
+              {`${registration.participant.first_name} ${registration.participant.last_name}`}
             </AppText>
+            <Badge
+              tone={STATUS_TONES[registration.status]}
+              label={t(`regs.status.${registration.status}`)}
+            />
+          </View>
+          {registration.bib_number !== null ? (
+            <AppText style={styles.numberText}>{registration.bib_number}</AppText>
           ) : (
-            <AppText style={styles.center} color={colors.primary}>
+            <AppText muted style={styles.center}>
               {t('regs.bibPending')}
             </AppText>
           )}
           {registration.start_wave ? (
-            <AppText variant="subtitle" color={colors.primary}>
+            <AppText variant="label" color={colors.action} style={styles.center}>
               {t('regs.wave', { wave: registration.start_wave })}
             </AppText>
           ) : null}
+          {registration.qr_token ? (
+            <View
+              style={styles.qr}
+              accessible
+              accessibilityRole="image"
+              accessibilityLabel={t('regs.qrHint')}
+            >
+              <QRCode
+                value={registration.qr_token}
+                size={180}
+                backgroundColor={palette.white}
+                color={palette.navy}
+              />
+            </View>
+          ) : null}
+          {registration.qr_token ? (
+            <AppText variant="caption" muted style={styles.center}>
+              {t('regs.qrHint')}
+            </AppText>
+          ) : null}
+          {registration.kit_collected ? (
+            <Badge tone="success" label={t('regs.kitCollected')} />
+          ) : null}
         </View>
-        {registration.qr_token ? (
-          <View
-            style={styles.qr}
-            accessible
-            accessibilityRole="image"
-            accessibilityLabel={t('regs.qrHint')}
-          >
-            <QRCode
-              value={registration.qr_token}
-              size={190}
-              backgroundColor={palette.white}
-              color={colors.primary}
-            />
-          </View>
-        ) : null}
-        {registration.qr_token ? (
-          <AppText variant="caption" color={palette.white} style={styles.center}>
-            {t('regs.qrHint')}
-          </AppText>
-        ) : null}
-        {registration.kit_collected ? (
-          <Badge tone="success" label={t('regs.kitCollected')} />
-        ) : null}
-      </LinearGradient>
+        <View style={styles.bibStripe} />
+      </View>
 
       <Card style={styles.card}>
         <AppText variant="subtitle">{t('reg.certificate')}</AppText>
@@ -236,24 +236,39 @@ export default function RegistrationScreen() {
   );
 }
 
+const LOGO = require('../../../assets/images/logo.png');
+
 const styles = StyleSheet.create({
-  bib: { borderRadius: radius.lg, padding: spacing.lg, gap: spacing.md, alignItems: 'stretch' },
-  bibTop: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.md },
-  flex: { flex: 1 },
-  number: {
-    backgroundColor: palette.white,
-    borderRadius: radius.md,
-    padding: spacing.md,
+  bib: {
+    backgroundColor: colors.surface,
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: colors.border,
+    overflow: 'hidden',
+  },
+  bibBand: {
+    flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.xs,
+    gap: spacing.md,
+    backgroundColor: colors.primary,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm + 4,
   },
-  numberText: { fontSize: 64, lineHeight: 72, fontWeight: '800', writingDirection: 'ltr' },
-  qr: {
-    alignSelf: 'center',
-    backgroundColor: palette.white,
-    padding: spacing.md,
-    borderRadius: radius.md,
+  bibLogo: { width: 75, height: 36 },
+  bibBody: { padding: spacing.lg, gap: spacing.sm, alignItems: 'stretch' },
+  bibTop: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  bibStripe: { height: 6, backgroundColor: colors.action },
+  flex: { flex: 1 },
+  numberText: {
+    fontSize: 72,
+    lineHeight: 80,
+    fontFamily: 'Inter_800ExtraBold',
+    color: palette.navy,
+    textAlign: 'center',
+    writingDirection: 'ltr',
+    letterSpacing: -1,
   },
+  qr: { alignSelf: 'center', backgroundColor: palette.white, padding: spacing.sm },
   center: { textAlign: 'center' },
   card: { padding: spacing.lg, gap: spacing.md },
 });

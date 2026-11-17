@@ -5,7 +5,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { brand, palette, radius, spacing } from '@/theme';
+import { colors, radius, spacing } from '@/theme';
 
 import { AppText } from './app-text';
 import { DirectionalIcon } from './directional-icon';
@@ -19,7 +19,7 @@ type Props = {
   subtitle?: string;
   /** Petite ligne au-dessus du titre (étape, rôle, salutation). */
   eyebrow?: string;
-  /** Accueil : logo seul, un peu plus grand, sans titre. */
+  /** Accueil : logo un peu plus grand, sans titre. */
   large?: boolean;
   /** Bouton retour (écrans ouverts depuis un onglet) ; sans lui, le logo est affiché. */
   back?: boolean;
@@ -27,15 +27,12 @@ type Props = {
   children?: ReactNode;
 };
 
-/**
- * Barre du haut compacte, aux couleurs du logo : fond noir, filets bleu et jaune.
- * Elle reste fixe en haut de l'écran (voir Screen).
- */
+/** Barre du haut blanche et compacte, fixe en haut de l'écran (voir Screen). */
 export function PageHeader({ title, subtitle, eyebrow, large, back, children }: Props) {
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const { t } = useTranslation();
-  const logoHeight = large ? 48 : 34;
+  const logoHeight = large ? 40 : 30;
 
   return (
     <View style={[styles.bar, { paddingTop: insets.top + spacing.sm }]}>
@@ -48,7 +45,7 @@ export function PageHeader({ title, subtitle, eyebrow, large, back, children }: 
             onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
             style={styles.back}
           >
-            <DirectionalIcon name="chevron-back" size={22} color={palette.white} />
+            <DirectionalIcon name="chevron-back" size={20} color={colors.text} />
           </Pressable>
         ) : (
           <Image
@@ -61,22 +58,17 @@ export function PageHeader({ title, subtitle, eyebrow, large, back, children }: 
 
         <View style={styles.text}>
           {eyebrow ? (
-            <AppText variant="caption" color={brand.yellow} numberOfLines={1} style={styles.bold}>
+            <AppText variant="label" color={colors.action} numberOfLines={1}>
               {eyebrow}
             </AppText>
           ) : null}
           {large ? null : (
-            <AppText
-              variant="subtitle"
-              color={palette.white}
-              numberOfLines={1}
-              accessibilityRole="header"
-            >
+            <AppText variant="subtitle" numberOfLines={1} accessibilityRole="header">
               {title}
             </AppText>
           )}
           {subtitle ? (
-            <AppText variant="caption" color={brand.muted} numberOfLines={1}>
+            <AppText variant="caption" muted numberOfLines={1}>
               {subtitle}
             </AppText>
           ) : null}
@@ -84,37 +76,32 @@ export function PageHeader({ title, subtitle, eyebrow, large, back, children }: 
 
         {children ? <View style={styles.trailing}>{children}</View> : null}
       </View>
-
-      <View style={styles.stripes}>
-        <View style={[styles.stripe, { backgroundColor: brand.blue }]} />
-        <View style={[styles.stripe, styles.thin, { backgroundColor: brand.yellow }]} />
-      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  bar: { backgroundColor: brand.black },
+  bar: {
+    backgroundColor: colors.surface,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: colors.border,
+  },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm + 4,
     minHeight: 52,
     paddingHorizontal: spacing.md,
-    paddingBottom: spacing.sm,
+    paddingBottom: spacing.sm + 2,
   },
   back: {
     width: 36,
     height: 36,
-    borderRadius: radius.pill,
-    backgroundColor: 'rgba(255, 255, 255, 0.14)',
+    borderRadius: radius.md,
+    backgroundColor: colors.background,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  text: { flex: 1, justifyContent: 'center' },
-  bold: { fontWeight: '700' },
+  text: { flex: 1, justifyContent: 'center', gap: 1 },
   trailing: { flexShrink: 0 },
-  stripes: { gap: 2, paddingBottom: 2 },
-  stripe: { height: 3 },
-  thin: { height: 2 },
 });

@@ -32,12 +32,12 @@ class AdminPanelProvider extends PanelProvider
             ->favicon(fn () => asset('images/logo.png'))
             ->navigationGroups(['Événement', 'Inscriptions', 'Bénévoles', 'Chat', 'Publications', 'Administration'])
             ->colors([
-                // Corail pour les boutons d'action, comme dans l'app (section 13).
-                'primary' => Color::hex('#E4572E'),
-                'info' => Color::hex('#13A3A8'),
+                // Orange pour les actions et bleu pour l'information, comme dans l'app.
+                'primary' => Color::hex('#F26B1D'),
+                'info' => Color::hex('#0A6CD6'),
                 'gray' => Color::Slate,
-                'warning' => Color::hex('#F4A259'),
-                'danger' => Color::hex('#E4572E'),
+                'warning' => Color::hex('#F26B1D'),
+                'danger' => Color::hex('#D92D20'),
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')

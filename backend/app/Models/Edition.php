@@ -21,6 +21,7 @@ use Spatie\Translatable\HasTranslations;
  * @property Carbon $starts_on
  * @property Carbon $ends_on
  * @property string|null $venue
+ * @property string|null $image_path
  * @property string $timezone
  * @property bool $is_current
  * @property Carbon|null $created_at

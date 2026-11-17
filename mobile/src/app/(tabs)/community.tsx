@@ -10,9 +10,11 @@ import { AppText } from '@/components/ui/app-text';
 import { Badge, EmptyState, ErrorState, Loading } from '@/components/ui/feedback';
 import { ListRow } from '@/components/ui/list-row';
 import { PageHeader } from '@/components/ui/page-header';
+import { PhotoBanner } from '@/components/ui/photo-banner';
 import { Screen } from '@/components/ui/screen';
 import { useAuth } from '@/stores/auth';
-import { colors } from '@/theme';
+import { colors, palette } from '@/theme';
+import { photos } from '@/theme/photos';
 
 const ICONS = {
   public: 'chatbubbles',
@@ -41,6 +43,12 @@ export default function CommunityScreen() {
 
   return (
     <Screen header={<PageHeader title={t('community.title')} subtitle={t('community.subtitle')} />}>
+      <PhotoBanner source={photos.community} height={150}>
+        <AppText variant="title" color={palette.white}>
+          {t('community.title')}
+        </AppText>
+        <AppText color={palette.white}>{t('community.subtitle')}</AppText>
+      </PhotoBanner>
       <SponsorBanners screen="community" banners={feed.data?.banners} />
 
       <AppText variant="subtitle" accessibilityRole="header">
@@ -63,7 +71,7 @@ export default function CommunityScreen() {
           subtitle={`${t(`chat.types.${channel.type}`)}${channel.muted ? ' · 🔕' : ''}`}
           trailing={
             channel.unread_count > 0 ? (
-              <Badge tone="danger" label={t('chat.unread', { count: channel.unread_count })} />
+              <Badge tone="warning" label={t('chat.unread', { count: channel.unread_count })} />
             ) : undefined
           }
           onPress={() => router.push({ pathname: '/chat/[id]', params: { id: channel.id } })}

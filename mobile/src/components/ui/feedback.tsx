@@ -15,18 +15,10 @@ const TONES: Record<
   Tone,
   { background: string; color: string; icon: ComponentProps<typeof Ionicons>['name'] }
 > = {
-  info: {
-    background: 'rgba(19, 163, 168, 0.12)',
-    color: colors.primary,
-    icon: 'information-circle',
-  },
-  success: {
-    background: 'rgba(27, 127, 92, 0.12)',
-    color: colors.success,
-    icon: 'checkmark-circle',
-  },
-  warning: { background: 'rgba(244, 162, 89, 0.22)', color: colors.primary, icon: 'time' },
-  danger: { background: 'rgba(179, 38, 30, 0.1)', color: colors.danger, icon: 'alert-circle' },
+  info: { background: colors.primarySoft, color: colors.primary, icon: 'information-circle' },
+  success: { background: colors.primarySoft, color: colors.primary, icon: 'checkmark-circle' },
+  warning: { background: colors.actionSoft, color: '#B4500F', icon: 'time' },
+  danger: { background: colors.dangerSoft, color: colors.danger, icon: 'alert-circle' },
 };
 
 /** Message d'information, de succès ou d'erreur affiché dans la page. */
@@ -120,18 +112,18 @@ const styles = StyleSheet.create({
   bannerText: { flex: 1 },
   badge: {
     alignSelf: 'flex-start',
-    borderRadius: radius.pill,
-    paddingHorizontal: spacing.sm + 4,
+    borderRadius: radius.sm,
+    paddingHorizontal: spacing.sm,
     paddingVertical: 3,
   },
-  badgeText: { fontWeight: '700' },
+  badgeText: { fontWeight: '600', fontSize: 12 },
   center: { alignItems: 'center', justifyContent: 'center', gap: spacing.md, padding: spacing.xl },
   centerText: { textAlign: 'center' },
   emptyIcon: {
     width: 64,
     height: 64,
-    borderRadius: radius.pill,
-    backgroundColor: 'rgba(19, 163, 168, 0.12)',
+    borderRadius: radius.lg,
+    backgroundColor: colors.primarySoft,
     alignItems: 'center',
     justifyContent: 'center',
   },

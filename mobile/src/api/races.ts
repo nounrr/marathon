@@ -21,6 +21,23 @@ export function useRaces() {
   });
 }
 
+export type Edition = {
+  id: string;
+  name: string;
+  year: number;
+  starts_on: string;
+  venue: string | null;
+  image_url: string | null;
+};
+
+/** Édition en cours (photo d'accueil choisie par l'admin). */
+export function useEdition() {
+  return useQuery({
+    queryKey: ['edition'],
+    queryFn: async ({ signal }) => (await api<Data<Edition>>('/editions/current', { signal })).data,
+  });
+}
+
 export function useRace(id: string | undefined) {
   return useQuery({
     queryKey: ['races', id],

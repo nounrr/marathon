@@ -46,7 +46,9 @@
     "raceKids": "Kids race",
     "km": "km",
     "m": "m",
-    "welcomeName": "Welcome, {{name}}"
+    "welcomeName": "Welcome, {{name}}",
+    "countdown": "{{days}} days to go",
+    "seeAll": "See all"
   },
   "races": {
     "title": "Races",
@@ -88,7 +90,8 @@
     "account": "My account",
     "logout": "Sign out",
     "emailNotVerified": "Email not verified",
-    "scanBibs": "Scan bibs (pickup)"
+    "scanBibs": "Scan bibs (pickup)",
+    "photoCredits": "Photo credits"
   },
   "errors": {
     "network": "No connection. Check your network.",

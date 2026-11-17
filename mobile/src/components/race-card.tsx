@@ -1,19 +1,21 @@
-import { LinearGradient } from 'expo-linear-gradient';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/ui/app-text';
+import { PhotoBanner } from '@/components/ui/photo-banner';
 import { palette, radius, spacing } from '@/theme';
+import type { Photo } from '@/theme/photos';
 
 type Props = {
   distance: string;
   unit: string;
   name: string;
   audience: string;
-  gradient: readonly [string, string, ...string[]];
+  photo: Photo;
   onPress: () => void;
 };
 
-export function RaceCard({ distance, unit, name, audience, gradient, onPress }: Props) {
+/** Carte photo d'une épreuve (carrousel de l'accueil). */
+export function RaceCard({ distance, unit, name, audience, photo, onPress }: Props) {
   return (
     <Pressable
       accessibilityRole="button"
@@ -21,15 +23,9 @@ export function RaceCard({ distance, unit, name, audience, gradient, onPress }: 
       onPress={onPress}
       style={({ pressed }) => [styles.pressable, pressed && styles.pressed]}
     >
-      <LinearGradient
-        colors={gradient}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
-        style={styles.card}
-      >
-        <View style={styles.bubble} />
+      <PhotoBanner source={photo} height={200} style={styles.card}>
         <View style={styles.badge}>
-          <AppText variant="caption" color={palette.white} style={styles.badgeLabel}>
+          <AppText variant="label" color={palette.white}>
             {audience}
           </AppText>
         </View>
@@ -41,41 +37,25 @@ export function RaceCard({ distance, unit, name, audience, gradient, onPress }: 
             {unit}
           </AppText>
         </View>
-        <AppText color={palette.white} numberOfLines={2}>
+        <AppText variant="caption" color={palette.white} numberOfLines={1}>
           {name}
         </AppText>
-      </LinearGradient>
+      </PhotoBanner>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   pressable: { borderRadius: radius.lg },
-  pressed: { opacity: 0.85, transform: [{ scale: 0.98 }] },
-  card: {
-    width: 160,
-    height: 184,
-    borderRadius: radius.lg,
-    padding: spacing.md,
-    justifyContent: 'space-between',
-    overflow: 'hidden',
-  },
-  bubble: {
-    position: 'absolute',
-    bottom: -40,
-    insetInlineEnd: -40,
-    width: 130,
-    height: 130,
-    borderRadius: radius.pill,
-    backgroundColor: 'rgba(255, 255, 255, 0.14)',
-  },
+  pressed: { opacity: 0.9 },
+  card: { width: 168 },
   badge: {
     alignSelf: 'flex-start',
-    backgroundColor: 'rgba(255, 255, 255, 0.22)',
-    borderRadius: radius.pill,
-    paddingHorizontal: spacing.sm + 2,
+    backgroundColor: palette.orange,
+    borderRadius: radius.sm,
+    paddingHorizontal: spacing.sm,
     paddingVertical: 2,
+    marginBottom: spacing.xs,
   },
-  badgeLabel: { fontWeight: '700' },
   distance: { flexDirection: 'row', alignItems: 'baseline', gap: spacing.xs },
 });

@@ -46,7 +46,9 @@
     "raceKids": "سباق الدراري",
     "km": "كلم",
     "m": "م",
-    "welcomeName": "مرحبا {{name}}"
+    "welcomeName": "مرحبا {{name}}",
+    "countdown": "باقي {{days}} يوم",
+    "seeAll": "شوف كلشي"
   },
   "races": {
     "title": "السباقات",
@@ -88,7 +90,8 @@
     "account": "الحساب ديالي",
     "logout": "خرج",
     "emailNotVerified": "الإيميل ما مأكدش",
-    "scanBibs": "سكاني الدوسارات"
+    "scanBibs": "سكاني الدوسارات",
+    "photoCredits": "حقوق التصاور"
   },
   "errors": {
     "network": "ما كايناش الكونيكسيون. شوف الريزو ديالك.",
