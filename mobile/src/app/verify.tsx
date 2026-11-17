@@ -37,7 +37,7 @@ export default function VerifyScreen() {
   };
 
   return (
-    <Screen header={<PageHeader icon="mail-open" title={t('auth.verifyTitle')} />}>
+    <Screen header={<PageHeader title={t('auth.verifyTitle')} />}>
       <Card style={{ padding: spacing.lg, gap: spacing.md }}>
         <AppText>{t('auth.verifyBody', { email: user?.email ?? '' })}</AppText>
         {verify.isError ? <Banner tone="danger">{errorMessage(verify.error, t)}</Banner> : null}

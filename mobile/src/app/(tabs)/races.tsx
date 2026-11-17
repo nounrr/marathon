@@ -60,9 +60,7 @@ export default function RacesScreen() {
   };
 
   return (
-    <Screen
-      header={<PageHeader icon="flag" title={t('races.title')} subtitle={t('races.subtitle')} />}
-    >
+    <Screen header={<PageHeader title={t('races.title')} subtitle={t('races.subtitle')} />}>
       {races.isPending ? <Loading /> : null}
       {races.isError ? (
         <ErrorState error={races.error} onRetry={() => void races.refetch()} />

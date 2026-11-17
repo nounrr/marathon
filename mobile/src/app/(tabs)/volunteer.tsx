@@ -42,9 +42,7 @@ export default function VolunteerScreen() {
   const points = useVolunteerPoints(active);
   const setStatus = useSetTaskStatus();
 
-  const header = (
-    <PageHeader icon="hand-left" title={t('volunteer.title')} subtitle={t('volunteer.subtitle')} />
-  );
+  const header = <PageHeader title={t('volunteer.title')} subtitle={t('volunteer.subtitle')} />;
 
   if (token === null) {
     return (

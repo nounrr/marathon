@@ -4,28 +4,31 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { colors, spacing } from '@/theme';
 
 type Props = {
-  /** En-tête pleine largeur (PageHeader), affiché au-dessus du contenu. */
+  /** Barre du haut (PageHeader), fixe au-dessus du contenu qui défile. */
   header?: ReactNode;
   children: ReactNode;
 };
 
-/** Fond sable, en-tête pleine largeur et contenu limité en largeur pour les tablettes. */
+/** Fond sable, barre du haut fixe et contenu limité en largeur pour les tablettes. */
 export function Screen({ header, children }: Props) {
   return (
-    <ScrollView
-      style={styles.root}
-      contentContainerStyle={styles.scroll}
-      showsVerticalScrollIndicator={false}
-    >
+    <View style={styles.root}>
       {header}
-      <View style={styles.content}>{children}</View>
-    </ScrollView>
+      <ScrollView
+        style={styles.scrollView}
+        contentContainerStyle={styles.scroll}
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={styles.content}>{children}</View>
+      </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.background },
-  scroll: { flexGrow: 1, paddingBottom: spacing.xl },
+  scrollView: { flex: 1 },
+  scroll: { flexGrow: 1, paddingTop: spacing.md, paddingBottom: spacing.xl },
   content: {
     width: '100%',
     maxWidth: 640,

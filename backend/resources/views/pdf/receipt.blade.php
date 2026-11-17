@@ -5,7 +5,7 @@
     <style>
         body { font-family: DejaVu Sans, sans-serif; color: #0B2545; font-size: 12px; }
         h1 { font-size: 20px; margin: 0; }
-        .band { background: #0B2545; color: #fff; padding: 18px 22px; border-bottom: 5px solid #13A3A8; }
+        .band { background: #000; color: #fff; padding: 18px 22px; border-bottom: 5px solid #FDCA00; }
         .muted { color: #4B5B73; }
         table { width: 100%; border-collapse: collapse; margin-top: 18px; }
         th { text-align: left; background: #F6EFE2; padding: 8px; }
@@ -16,6 +16,7 @@
 </head>
 <body>
     <div class="band">
+        <img src="{{ public_path('images/logo.png') }}" alt="" style="height: 54px; float: right;">
         <h1>{{ __('app.name', [], $locale) }}</h1>
         <div>{{ __('receipt.title', [], $locale) }}</div>
     </div>

@@ -57,7 +57,7 @@ export default function ScanScreen() {
     })[status];
 
   return (
-    <Screen header={<PageHeader back icon="qr-code" title={t('scan.title')} />}>
+    <Screen header={<PageHeader back title={t('scan.title')} />}>
       <View style={styles.toggle}>
         {(['in', 'out'] as const).map((value) => (
           <View key={value} style={styles.flex}>

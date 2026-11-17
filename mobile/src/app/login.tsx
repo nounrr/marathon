@@ -37,14 +37,7 @@ export default function LoginScreen() {
 
   return (
     <Screen
-      header={
-        <PageHeader
-          back
-          icon="log-in"
-          title={t('auth.loginTitle')}
-          subtitle={t('auth.loginSubtitle')}
-        />
-      }
+      header={<PageHeader back title={t('auth.loginTitle')} subtitle={t('auth.loginSubtitle')} />}
     >
       <Card style={{ padding: spacing.lg, gap: spacing.md }}>
         {login.isError ? <Banner tone="danger">{errorMessage(login.error, t)}</Banner> : null}

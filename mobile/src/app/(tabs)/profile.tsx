@@ -32,7 +32,6 @@ export default function ProfileScreen() {
     <Screen
       header={
         <PageHeader
-          icon="person"
           title={user?.name ?? t('profile.title')}
           subtitle={user?.email ?? t('profile.subtitle')}
         />

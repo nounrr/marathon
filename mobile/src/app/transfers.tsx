@@ -46,7 +46,7 @@ export default function TransfersScreen() {
   };
 
   return (
-    <Screen header={<PageHeader back icon="swap-horizontal" title={t('profile.transfers')} />}>
+    <Screen header={<PageHeader back title={t('profile.transfers')} />}>
       {transfers.isPending ? <Loading /> : null}
       {transfers.isError ? (
         <ErrorState error={transfers.error} onRetry={() => void transfers.refetch()} />

@@ -39,11 +39,7 @@ export default function AccountScreen() {
   if (!user) return null;
 
   return (
-    <Screen
-      header={
-        <PageHeader back icon="settings" title={t('profile.account')} subtitle={user.email} />
-      }
-    >
+    <Screen header={<PageHeader back title={t('profile.account')} subtitle={user.email} />}>
       <Card style={{ padding: spacing.lg, gap: spacing.md }}>
         {update.isSuccess ? <Banner tone="success">{t('account.saved')}</Banner> : null}
         <TextField

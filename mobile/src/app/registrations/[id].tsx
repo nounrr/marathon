@@ -62,14 +62,7 @@ export default function RegistrationScreen() {
 
   return (
     <Screen
-      header={
-        <PageHeader
-          back
-          icon="ticket"
-          title={t('regs.bibTitle')}
-          subtitle={registration.race.name}
-        />
-      }
+      header={<PageHeader back title={t('regs.bibTitle')} subtitle={registration.race.name} />}
     >
       <LinearGradient
         colors={raceGradient(registration.race)}

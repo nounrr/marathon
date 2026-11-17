@@ -171,25 +171,20 @@ export default function ChatScreen() {
   };
 
   const header = (
-    <PageHeader
-      back
-      icon={channel?.type === 'group' ? 'people' : 'chatbubbles'}
-      title={channel?.name ?? t('chat.title')}
-    >
+    <PageHeader back title={channel?.name ?? t('chat.title')}>
       {channel ? (
         <Pressable
           accessibilityRole="button"
+          accessibilityLabel={channel.muted ? t('chat.unmute') : t('chat.mute')}
           onPress={() => mute.mutate(channel.muted ? 0 : 24 * 7)}
+          hitSlop={8}
           style={styles.muteButton}
         >
           <Ionicons
             name={channel.muted ? 'notifications-off' : 'notifications'}
-            size={16}
+            size={20}
             color={colors.onPrimary}
           />
-          <AppText variant="caption" color={colors.onPrimary}>
-            {channel.muted ? t('chat.unmute') : t('chat.mute')}
-          </AppText>
         </Pressable>
       ) : null}
     </PageHeader>
@@ -443,21 +438,18 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   bold: { fontWeight: '700' },
   muteButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    alignSelf: 'flex-start',
-    gap: spacing.xs,
-    marginTop: spacing.sm,
-    paddingHorizontal: spacing.sm + 4,
-    paddingVertical: spacing.xs,
+    width: 36,
+    height: 36,
     borderRadius: radius.pill,
-    backgroundColor: 'rgba(255,255,255,0.18)',
+    backgroundColor: 'rgba(255,255,255,0.14)',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   pinned: {
     flexDirection: 'row',
     gap: spacing.sm,
     marginHorizontal: spacing.md,
-    marginTop: -spacing.lg,
+    marginTop: spacing.sm,
     padding: spacing.md,
     borderRadius: radius.md,
     backgroundColor: colors.surface,

@@ -102,14 +102,12 @@ export default function GroupScreen() {
       header={
         <PageHeader
           back
-          icon={isLead ? 'star' : 'people'}
           eyebrow={isLead ? t('group.lead') : undefined}
           title={group.name}
           subtitle={`${group.shift.name} · ${formatDateTime(group.shift.starts_at, locale)}–${formatTime(group.shift.ends_at, locale)}`}
         />
       }
     >
-      <View style={[styles.colorBar, { backgroundColor: group.color }]} />
       {group.description ? <AppText muted>{group.description}</AppText> : null}
 
       {group.meeting_point || group.lat !== null ? (
@@ -302,7 +300,6 @@ export default function GroupScreen() {
 }
 
 const styles = StyleSheet.create({
-  colorBar: { height: 6, borderRadius: radius.pill },
   card: { padding: spacing.lg, gap: spacing.md },
   leadRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   avatar: {

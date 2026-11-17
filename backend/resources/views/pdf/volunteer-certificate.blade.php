@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <style>
         body { font-family: DejaVu Sans, sans-serif; color: #0B2545; text-align: center; padding: 40px; }
-        .frame { border: 6px solid #13A3A8; padding: 50px 40px; }
+        .frame { border: 6px solid #009AE7; padding: 50px 40px; }
         h1 { font-size: 28px; margin-bottom: 4px; }
         .name { font-size: 26px; font-weight: bold; color: #E4572E; margin: 26px 0 10px; }
         .muted { color: #4B5B73; }
@@ -13,6 +13,7 @@
 </head>
 <body>
     <div class="frame">
+        <img src="{{ public_path('images/logo.png') }}" alt="" style="height: 90px; margin-bottom: 18px;">
         <div class="muted">{{ $profile->edition->getTranslation('name', 'fr') }}</div>
         <h1>Attestation de bénévolat</h1>
         <p>La Fondation Marathon Internationale de Tanger atteste que</p>

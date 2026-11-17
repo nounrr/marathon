@@ -33,7 +33,7 @@ export default function AttendanceScreen() {
   });
 
   return (
-    <Screen header={<PageHeader back icon="list" title={t('group.attendance')} />}>
+    <Screen header={<PageHeader back title={t('group.attendance')} />}>
       {attendance.isPending ? <Loading /> : null}
       {attendance.isError ? (
         <ErrorState error={attendance.error} onRetry={() => void attendance.refetch()} />

@@ -74,19 +74,12 @@ export default function HomeScreen() {
       header={
         <PageHeader
           large
+          title={t('common.appName')}
           eyebrow={
             user ? t('home.welcomeName', { name: user.name.split(' ')[0] }) : t('home.welcome')
           }
-          title={t('common.appName')}
-          subtitle={t('common.tagline')}
-        >
-          <View style={styles.location}>
-            <Ionicons name="location" size={14} color={palette.white} />
-            <AppText variant="caption" color={palette.white} style={styles.bold}>
-              {t('home.location')}
-            </AppText>
-          </View>
-        </PageHeader>
+          subtitle={t('home.location')}
+        />
       }
     >
       {alert ? (
@@ -200,17 +193,6 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  location: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    alignSelf: 'flex-start',
-    gap: spacing.xs,
-    marginTop: spacing.sm,
-    backgroundColor: 'rgba(255, 255, 255, 0.18)',
-    borderRadius: radius.pill,
-    paddingHorizontal: spacing.sm + 4,
-    paddingVertical: spacing.xs,
-  },
   bold: { fontWeight: '700' },
   flex: { flex: 1 },
   alert: {
@@ -219,7 +201,6 @@ const styles = StyleSheet.create({
     backgroundColor: colors.danger,
     borderRadius: radius.lg,
     padding: spacing.md,
-    marginTop: -spacing.lg,
   },
   carousel: { marginHorizontal: -spacing.md, flexGrow: 0 },
   carouselContent: { paddingHorizontal: spacing.md, gap: spacing.sm + 4 },

@@ -23,7 +23,7 @@ export default function ParticipantsScreen() {
   const [editing, setEditing] = useState<Participant | 'new' | null>(null);
 
   return (
-    <Screen header={<PageHeader back icon="people" title={t('profile.myParticipants')} />}>
+    <Screen header={<PageHeader back title={t('profile.myParticipants')} />}>
       {participants.isPending ? <Loading /> : null}
       {participants.isError ? (
         <ErrorState error={participants.error} onRetry={() => void participants.refetch()} />

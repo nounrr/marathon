@@ -44,7 +44,7 @@ export default function ForgotScreen() {
   };
 
   return (
-    <Screen header={<PageHeader back icon="key" title={t('auth.forgotTitle')} />}>
+    <Screen header={<PageHeader back title={t('auth.forgotTitle')} />}>
       <Card style={{ padding: spacing.lg, gap: spacing.md }}>
         {reset.isSuccess ? (
           <>

@@ -40,15 +40,7 @@ export default function CommunityScreen() {
         : colors.accent);
 
   return (
-    <Screen
-      header={
-        <PageHeader
-          icon="chatbubbles"
-          title={t('community.title')}
-          subtitle={t('community.subtitle')}
-        />
-      }
-    >
+    <Screen header={<PageHeader title={t('community.title')} subtitle={t('community.subtitle')} />}>
       <SponsorBanners screen="community" banners={feed.data?.banners} />
 
       <AppText variant="subtitle" accessibilityRole="header">

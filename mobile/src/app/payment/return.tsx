@@ -55,7 +55,7 @@ export default function PaymentReturnScreen() {
   };
 
   return (
-    <Screen header={<PageHeader icon="card" title={t('payment.title')} />}>
+    <Screen header={<PageHeader title={t('payment.title')} />}>
       {order.isError ? (
         <ErrorState error={order.error} onRetry={() => void order.refetch()} />
       ) : null}

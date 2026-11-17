@@ -17,7 +17,7 @@ export default function ScanBibScreen() {
   const [message, setMessage] = useState<{ tone: 'success' | 'danger'; text: string }>();
 
   return (
-    <Screen header={<PageHeader back icon="ticket" title={t('scan.bibTitle')} />}>
+    <Screen header={<PageHeader back title={t('scan.bibTitle')} />}>
       <QrScanner
         paused={scan.isPending}
         onScan={(token) =>

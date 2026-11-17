@@ -27,6 +27,9 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()
             ->brandName('Course des Deux Mers')
+            ->brandLogo(fn () => asset('images/logo.png'))
+            ->brandLogoHeight('2.75rem')
+            ->favicon(fn () => asset('images/logo.png'))
             ->navigationGroups(['Événement', 'Inscriptions', 'Bénévoles', 'Chat', 'Publications', 'Administration'])
             ->colors([
                 // Corail pour les boutons d'action, comme dans l'app (section 13).

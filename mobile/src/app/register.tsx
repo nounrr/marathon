@@ -91,12 +91,7 @@ export default function RegisterScreen() {
   return (
     <Screen
       header={
-        <PageHeader
-          back
-          icon="person-add"
-          title={t('auth.createAccount')}
-          subtitle={t('auth.registerSubtitle')}
-        />
+        <PageHeader back title={t('auth.createAccount')} subtitle={t('auth.registerSubtitle')} />
       }
     >
       <Card style={{ padding: spacing.lg, gap: spacing.md }}>

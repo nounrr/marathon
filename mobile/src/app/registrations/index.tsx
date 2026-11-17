@@ -34,7 +34,7 @@ export default function RegistrationsScreen() {
   const registrations = useRegistrations();
 
   return (
-    <Screen header={<PageHeader back icon="ticket" title={t('profile.myRegistrations')} />}>
+    <Screen header={<PageHeader back title={t('profile.myRegistrations')} />}>
       {registrations.isPending ? <Loading /> : null}
       {registrations.isError ? (
         <ErrorState error={registrations.error} onRetry={() => void registrations.refetch()} />

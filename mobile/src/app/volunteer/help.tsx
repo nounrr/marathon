@@ -49,7 +49,7 @@ export default function HelpScreen() {
   };
 
   return (
-    <Screen header={<PageHeader back icon="medkit" title={t('vol.help')} />}>
+    <Screen header={<PageHeader back title={t('vol.help')} />}>
       <Card style={{ padding: spacing.lg, gap: spacing.md }}>
         {help.isSuccess ? (
           <>

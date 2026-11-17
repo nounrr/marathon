@@ -10,6 +10,14 @@ export const palette = {
   white: '#FFFFFF',
 } as const;
 
+/** Couleurs du logo officiel « Course des deux mers — Tanger Marathon & 1/2 ». */
+export const brand = {
+  black: '#000000',
+  blue: '#009AE7',
+  yellow: '#FDCA00',
+  muted: '#B7C0CC',
+} as const;
+
 export const colors = {
   background: palette.sand,
   surface: palette.white,
