@@ -10,7 +10,7 @@ Le projet suit le [cahier des charges](docs/cahier-des-charges.md). Il avance en
 | --- | --- |
 | `backend/` | API REST Laravel (`/api/v1`), panneau d'administration Filament (`/admin`), temps réel Reverb |
 | `mobile/` | Application iOS et Android (React Native, Expo, Expo Router, TypeScript strict) |
-| `docs/` | Cahier des charges |
+| `docs/` | Cahier des charges, guide de mise en production (`deploiement.md`), captures d'écran |
 
 ## Lancer le backend
 
