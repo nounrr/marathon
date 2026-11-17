@@ -9,7 +9,33 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 
+/**
+ * Colonnes de la table `registrations` (générées depuis le schéma).
+ *
+ * @property int $id
+ * @property string $ulid
+ * @property int $order_id
+ * @property int $user_id
+ * @property int $race_id
+ * @property int $participant_id
+ * @property int|null $transfer_id
+ * @property RegistrationStatus $status
+ * @property int $price_cents
+ * @property int|null $bib_number
+ * @property string|null $start_wave
+ * @property string|null $target_time
+ * @property string|null $tshirt_size
+ * @property array<array-key, mixed>|null $options
+ * @property Carbon|null $parental_consent_at
+ * @property string|null $parental_consent_name
+ * @property Carbon|null $kit_collected_at
+ * @property int|null $kit_collected_by
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
+ */
 class Registration extends Model
 {
     use HasPublicUlid, SoftDeletes;

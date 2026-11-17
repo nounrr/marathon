@@ -9,10 +9,29 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 
 /**
  * Candidature et profil bénévole d'un compte pour une édition.
  * Statuts : applied → approved ou rejected → assigned (placé dans un groupe).
+ *
+ * @property int $id
+ * @property string $ulid
+ * @property int $user_id
+ * @property int $edition_id
+ * @property Carbon|null $birth_date
+ * @property array<array-key, mixed>|null $languages
+ * @property array<array-key, mixed>|null $skills
+ * @property string|null $tshirt_size
+ * @property string|null $diet
+ * @property array<array-key, mixed>|null $emergency_contact
+ * @property string $status
+ * @property int $points
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
+ * @property-read GroupMembership $membership présent quand le profil est chargé via VolunteerGroup::members()
+ * @property-read TaskAssignment $assignment présent quand le profil est chargé via Task::assignees()
  */
 class VolunteerProfile extends Model
 {
@@ -52,11 +71,11 @@ class VolunteerProfile extends Model
         return $this->belongsToMany(VolunteerShift::class, 'volunteer_shift_user', 'volunteer_profile_id', 'shift_id');
     }
 
-    /** @return BelongsToMany<VolunteerGroup, $this> */
+    /** @return BelongsToMany<VolunteerGroup, $this, GroupMembership, 'membership'> */
     public function groups(): BelongsToMany
     {
         return $this->belongsToMany(VolunteerGroup::class, 'volunteer_group_members', 'volunteer_profile_id', 'group_id')
-            ->withPivot('role')->withTimestamps();
+            ->using(GroupMembership::class)->as('membership')->withPivot('id', 'role')->withTimestamps();
     }
 
     /** @return HasMany<Checkin, $this> */

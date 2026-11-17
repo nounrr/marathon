@@ -6,10 +6,34 @@ use App\Models\Concerns\HasPublicUlid;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 use Spatie\Translatable\HasTranslations;
 
 /**
  * Publication : actualité (news), annonce urgente (alert), pub sponsor (sponsor) ou rappel (reminder).
+ *
+ * @property int $id
+ * @property string $ulid
+ * @property string $type
+ * @property string $title
+ * @property string|null $body
+ * @property string|null $image_path
+ * @property string|null $video_url
+ * @property string|null $link
+ * @property string|null $promo_code
+ * @property string|null $sponsor_name
+ * @property string $placement
+ * @property string|null $banner_screen
+ * @property Carbon|null $publish_at
+ * @property Carbon|null $expires_at
+ * @property Carbon|null $published_at
+ * @property bool $send_push
+ * @property string $status
+ * @property int $recipients_count
+ * @property int|null $created_by
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
  */
 class Post extends Model
 {

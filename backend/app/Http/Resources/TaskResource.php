@@ -11,6 +11,9 @@ use Illuminate\Http\Resources\Json\JsonResource;
  */
 class TaskResource extends JsonResource
 {
+    /**
+     * @return array<string, mixed>
+     */
     public function toArray(Request $request): array
     {
         return [
@@ -26,7 +29,7 @@ class TaskResource extends JsonResource
             'assignees' => $this->assignees->map(fn ($profile) => [
                 'id' => $profile->ulid,
                 'name' => $profile->user->name,
-                'done' => $profile->pivot->done_at !== null,
+                'done' => $profile->assignment->done_at !== null,
             ])->values(),
         ];
     }

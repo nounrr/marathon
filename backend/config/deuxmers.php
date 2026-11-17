@@ -51,6 +51,9 @@ return [
     /*
     | Compte super admin créé par le seeder (valeurs lues dans .env).
     */
+    // Mot de passe des comptes du seeder de démonstration (jamais en production).
+    'demo_password' => env('DEMO_PASSWORD', 'password'),
+
     'super_admin' => [
         'name' => env('SUPER_ADMIN_NAME', 'Super Admin'),
         'email' => env('SUPER_ADMIN_EMAIL'),

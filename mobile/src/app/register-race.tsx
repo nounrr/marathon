@@ -1,3 +1,4 @@
+import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { useMemo, useState } from 'react';
@@ -21,7 +22,7 @@ import { PageHeader } from '@/components/ui/page-header';
 import { Screen } from '@/components/ui/screen';
 import { TextField } from '@/components/ui/text-field';
 import { useRequireAuth } from '@/hooks/use-require-auth';
-import { ageOn, formatMoney } from '@/lib/format';
+import { ageOn, formatMoney, toDateInput } from '@/lib/format';
 import { useAuth } from '@/stores/auth';
 import { useCart, type CartLine } from '@/stores/cart';
 import { useSettings } from '@/stores/settings';
@@ -343,12 +344,18 @@ export default function RegisterRaceScreen() {
                     {t('reg.infoFor', { name: participant.first_name })}
                   </AppText>
                   {complete && !open ? (
-                    <Button
-                      variant="outline"
-                      label={t('account.saved').split(' ')[0] === '' ? '' : '✓'}
+                    <Pressable
+                      accessibilityRole="button"
+                      accessibilityLabel={`${t('common.edit')} — ${participant.first_name}`}
                       onPress={() => setEditing(participant.id)}
-                      accessibilityLabel={t('reg.infoFor', { name: participant.first_name })}
-                    />
+                      hitSlop={8}
+                      style={styles.edit}
+                    >
+                      <Ionicons name="create-outline" size={18} color={colors.primary} />
+                      <AppText variant="caption" style={styles.bold}>
+                        {t('common.edit')}
+                      </AppText>
+                    </Pressable>
                   ) : null}
                 </View>
                 {open ? (
@@ -359,15 +366,23 @@ export default function RegisterRaceScreen() {
                     onSaved={() => setEditing(null)}
                   />
                 ) : (
-                  <AppText muted>
-                    {[
-                      participant.city,
-                      participant.nationality,
-                      participant.emergency_contact?.name,
-                    ]
-                      .filter(Boolean)
-                      .join(' · ')}
-                  </AppText>
+                  <View style={styles.summary}>
+                    <AppText muted>
+                      {[
+                        participant.birth_date ? toDateInput(participant.birth_date) : null,
+                        participant.city,
+                        participant.nationality,
+                        participant.club,
+                      ]
+                        .filter(Boolean)
+                        .join(' · ')}
+                    </AppText>
+                    {participant.emergency_contact ? (
+                      <AppText variant="caption" muted>
+                        {`${t('reg.emergency')} : ${participant.emergency_contact.name} (${participant.emergency_contact.phone})`}
+                      </AppText>
+                    ) : null}
+                  </View>
                 )}
               </Card>
             );
@@ -557,5 +572,16 @@ const styles = StyleSheet.create({
   rowBetween: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   flex: { flex: 1 },
   bold: { fontWeight: '700' },
+  edit: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.xs,
+    minHeight: 40,
+    paddingHorizontal: spacing.sm + 4,
+    borderRadius: radius.pill,
+    borderWidth: 1.5,
+    borderColor: colors.border,
+  },
+  summary: { gap: spacing.xs },
   total: { borderTopWidth: 1, borderTopColor: colors.border, paddingTop: spacing.md },
 });

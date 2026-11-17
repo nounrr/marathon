@@ -14,11 +14,35 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Carbon;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
 
 #[Fillable(['name', 'email', 'phone', 'password', 'locale', 'country', 'avatar', 'notification_prefs', 'is_active', 'terms_accepted_at'])]
 #[Hidden(['password', 'remember_token'])]
+/**
+ * Colonnes de la table `users` (générées depuis le schéma).
+ *
+ * @property int $id
+ * @property string $ulid
+ * @property string $name
+ * @property string $email
+ * @property Carbon|null $email_verified_at
+ * @property string|null $phone
+ * @property Carbon|null $phone_verified_at
+ * @property string $password
+ * @property string $locale
+ * @property string|null $country
+ * @property string|null $avatar
+ * @property array<array-key, mixed>|null $notification_prefs
+ * @property bool $is_active
+ * @property Carbon|null $terms_accepted_at
+ * @property Carbon|null $chat_muted_until
+ * @property string|null $remember_token
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
+ */
 class User extends Authenticatable implements FilamentUser
 {
     /** @use HasFactory<UserFactory> */

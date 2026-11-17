@@ -43,7 +43,7 @@ class DemoSeeder extends Seeder
         Mail::fake();
         Queue::fake();
         $this->call(RoleSeeder::class);
-        $password = env('DEMO_PASSWORD', 'password');
+        $password = config('deuxmers.demo_password');
 
         $admin = User::firstOrCreate(['email' => 'admin@demo.test'], ['name' => 'Admin Démo', 'password' => $password, 'email_verified_at' => now()]);
         $admin->assignRole(Role::SuperAdmin->value);

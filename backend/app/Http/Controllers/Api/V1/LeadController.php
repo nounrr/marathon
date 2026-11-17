@@ -109,7 +109,7 @@ class LeadController extends Controller
                 return [
                     'id' => $member->ulid,
                     'name' => $member->user->name,
-                    'role' => $member->pivot->role,
+                    'role' => $member->membership->role,
                     'status' => $last === null ? 'absent' : ($last->type === 'in' ? 'present' : 'left'),
                     'checked_in_at' => $mine->firstWhere('type', 'in')?->scanned_at->toIso8601String(),
                     'checked_out_at' => $last?->type === 'out' ? $last->scanned_at->toIso8601String() : null,

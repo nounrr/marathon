@@ -55,7 +55,7 @@ class ChatService
                 'parent' => $registrations->contains(fn ($registration) => ! $registration->participant?->is_self),
                 'volunteer' => $profiles->isNotEmpty(),
                 'groups' => $groups->pluck('id')->all(),
-                'leads' => $groups->where('pivot.role', 'lead')->pluck('id')->all(),
+                'leads' => $groups->where('membership.role', 'lead')->pluck('id')->all(),
             ];
         })();
     }

@@ -4,7 +4,25 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 
+/**
+ * Colonnes de la table `promo_codes` (générées depuis le schéma).
+ *
+ * @property int $id
+ * @property string $code
+ * @property string $type
+ * @property int $value
+ * @property int|null $max_uses
+ * @property int $used_count
+ * @property Carbon|null $starts_at
+ * @property Carbon|null $ends_at
+ * @property array<array-key, mixed>|null $race_ids
+ * @property bool $is_active
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
+ */
 class PromoCode extends Model
 {
     use SoftDeletes;

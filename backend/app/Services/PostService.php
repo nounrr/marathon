@@ -10,6 +10,7 @@ use App\Models\Registration;
 use App\Models\User;
 use App\Models\VolunteerProfile;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Support\Collection;
 
 /**
@@ -138,7 +139,7 @@ class PostService
      * Fil d'accueil : annonce urgente active, actualités et pubs sponsors.
      * Au plus 2 pubs sponsors par écran.
      *
-     * @return array{alert: Post|null, items: Collection<int, Post>, banners: Collection<string, Collection<int, Post>>}
+     * @return array{alert: Post|null, items: EloquentCollection<int, Post>, banners: Collection<array-key, EloquentCollection<int, Post>>}
      */
     public function feed(?User $user, string $locale): array
     {

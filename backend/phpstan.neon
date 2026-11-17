@@ -1,0 +1,11 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    # Niveau demandé par le cahier des charges (section 13).
+    level: 6
+    paths:
+        - app
+        - routes
+        - database/seeders
+    tmpDir: storage/framework/phpstan

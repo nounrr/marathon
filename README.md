@@ -70,10 +70,14 @@ notifications push, conservation des données) :
 - Documentation OpenAPI (Scramble) : http://localhost/docs/api
 - Emails de test (Mailpit) : http://localhost:8025
 
-Tests et style :
+Tests, analyse statique (Larastan niveau 6) et style :
 
 ```bash
 ./vendor/bin/sail pest
+```
+
+```bash
+./vendor/bin/sail php vendor/bin/phpstan analyse --memory-limit=2G
 ```
 
 ```bash
@@ -138,9 +142,6 @@ Cinq langues : français (par défaut), arabe, darija (en écriture arabe), angl
 
 ## Ce qui reste à faire
 
-- **Larastan** (analyse statique, niveau 6) n'est pas encore installé : son téléchargement était bloqué
-  dans l'environnement où le socle a été créé. À ajouter avec
-  `composer require --dev larastan/larastan`, puis une étape `phpstan` dans la CI.
 - **CMI** : l'implémentation suit la documentation publique de CMI (hash « ver3 »). Elle doit être validée avec
   le contrat commerçant et les identifiants de test de la Fondation. Les remboursements CMI se font dans le
   back-office CMI puis sont marqués comme faits dans le panneau.

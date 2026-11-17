@@ -72,8 +72,9 @@ class OrderResource extends Resource
                         OrderStatus::Paid => 'success', OrderStatus::PendingPayment => 'warning', OrderStatus::Refunded => 'danger', default => 'gray',
                     }),
                 TextColumn::make('gateway')->label('Moyen')
-                    ->state(fn (Order $record) => $record->payments->firstWhere('status', PaymentStatus::Paid)?->gateway
-                        ?? $record->payments->firstWhere('status', PaymentStatus::Refunded)?->gateway),
+                    ->state(fn (Order $record) => $record->payments
+                        ->first(fn ($payment) => in_array($payment->status, [PaymentStatus::Paid, PaymentStatus::Refunded], true))
+                        ?->gateway),
                 TextColumn::make('paid_at')->label('Payé le')->dateTime('d/m/Y H:i')->sortable(),
             ])
             ->filters([SelectFilter::make('status')->label('Statut')->options(self::STATUS_LABELS)])

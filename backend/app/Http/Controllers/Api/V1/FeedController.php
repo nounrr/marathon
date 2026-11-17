@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\PostResource;
 use App\Models\Post;
+use App\Models\User;
 use App\Services\PostService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -21,7 +22,8 @@ class FeedController extends Controller
      */
     public function index(Request $request): JsonResponse
     {
-        $feed = $this->posts->feed(auth('sanctum')->user(), app()->getLocale());
+        $user = auth('sanctum')->user();
+        $feed = $this->posts->feed($user instanceof User ? $user : null, app()->getLocale());
 
         return response()->json(['data' => [
             'alert' => $feed['alert'] ? new PostResource($feed['alert']) : null,

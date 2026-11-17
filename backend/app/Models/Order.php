@@ -8,9 +8,26 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 
 /**
  * Un panier : une ou plusieurs inscriptions payées en une seule fois.
+ *
+ * @property int $id
+ * @property string $ulid
+ * @property int $user_id
+ * @property string $kind
+ * @property int $total_cents
+ * @property int $discount_cents
+ * @property int|null $promo_code_id
+ * @property OrderStatus $status
+ * @property Carbon|null $expires_at
+ * @property Carbon|null $paid_at
+ * @property Carbon|null $terms_accepted_at
+ * @property string|null $receipt_path
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
  */
 class Order extends Model
 {

@@ -6,10 +6,20 @@ use App\Models\Concerns\HasPublicUlid;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Support\Carbon;
 use Spatie\Translatable\HasTranslations;
 
 /**
  * Créneau proposé aux bénévoles (retrait des dossards, courses enfants, course principale, rangement).
+ *
+ * @property int $id
+ * @property string $ulid
+ * @property int $edition_id
+ * @property string $name
+ * @property Carbon $starts_at
+ * @property Carbon $ends_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
  */
 class VolunteerShift extends Model
 {

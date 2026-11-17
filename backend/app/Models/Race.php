@@ -10,10 +10,34 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 use Spatie\Translatable\HasTranslations;
 
 /**
  * Une course = une épreuve d'une édition (semi, 10 km, 800 m, 1500 m).
+ *
+ * @property int $id
+ * @property string $ulid
+ * @property int $edition_id
+ * @property string $name
+ * @property string $slug
+ * @property int $distance_m
+ * @property Carbon $starts_at
+ * @property int $min_age
+ * @property int|null $max_age
+ * @property int $capacity
+ * @property int $bib_from
+ * @property int $bib_to
+ * @property Carbon $registration_opens_at
+ * @property Carbon $registration_closes_at
+ * @property bool $is_kids
+ * @property bool $requires_certificate
+ * @property array<array-key, mixed>|null $options
+ * @property int $transfer_fee_cents
+ * @property Carbon|null $transfer_deadline_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
  */
 class Race extends Model
 {

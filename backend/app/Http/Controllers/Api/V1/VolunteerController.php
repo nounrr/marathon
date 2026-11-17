@@ -99,10 +99,10 @@ class VolunteerController extends Controller
             'lng' => $group->lng,
             'color' => $group->color,
             'shift' => $this->presentShift($group->shift),
-            'my_role' => $group->pivot->role,
+            'my_role' => $group->membership->role,
             'chat_channel_id' => $group->channel?->ulid,
             // Le téléphone du responsable n'est visible que par les membres de son groupe.
-            'leads' => $group->members->where('pivot.role', 'lead')->map(fn (VolunteerProfile $lead) => [
+            'leads' => $group->members->where('membership.role', 'lead')->map(fn (VolunteerProfile $lead) => [
                 'id' => $lead->ulid,
                 'name' => $lead->user->name,
                 'avatar' => $lead->user->avatar,
@@ -111,10 +111,10 @@ class VolunteerController extends Controller
             'members' => $group->members->map(fn (VolunteerProfile $member) => [
                 'id' => $member->ulid,
                 'name' => $member->user->name,
-                'role' => $member->pivot->role,
+                'role' => $member->membership->role,
                 'languages' => $member->languages ?? [],
             ])->values(),
-            'coverage' => $group->pivot->role === 'lead' ? $group->coverage() : null,
+            'coverage' => $group->membership->isLead() ? $group->coverage() : null,
         ])]);
     }
 

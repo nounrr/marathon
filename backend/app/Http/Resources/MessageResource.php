@@ -12,6 +12,9 @@ use Illuminate\Support\Facades\URL;
  */
 class MessageResource extends JsonResource
 {
+    /**
+     * @return array<string, mixed>
+     */
     public function toArray(Request $request): array
     {
         $deleted = $this->isDeleted();
@@ -51,7 +54,7 @@ class MessageResource extends JsonResource
         $userId = $request->user()?->id;
 
         return [
-            'options' => collect($this->meta['options'] ?? [])->map(fn (string $text, int $index) => [
+            'options' => collect($this->pollOptions())->map(fn (string $text, int $index) => [
                 'text' => $text,
                 'votes' => $votes->where('option_index', $index)->count(),
             ])->values()->all(),

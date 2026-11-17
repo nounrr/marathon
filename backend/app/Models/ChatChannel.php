@@ -6,11 +6,23 @@ use App\Models\Concerns\HasPublicUlid;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Carbon;
 use Spatie\Translatable\HasTranslations;
 
 /**
  * Salon de chat. Son type décide qui peut le lire :
  * public, race, parents, volunteers, group, announcement.
+ *
+ * @property int $id
+ * @property string $ulid
+ * @property string $type
+ * @property string $name
+ * @property int|null $race_id
+ * @property int|null $group_id
+ * @property bool $is_archived
+ * @property Carbon|null $archived_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
  */
 class ChatChannel extends Model
 {

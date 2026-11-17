@@ -24,7 +24,7 @@ class OrderService
     public function create(User $user, array $data): Order
     {
         return DB::transaction(function () use ($user, $data) {
-            $items = array_values($data['items']);
+            $items = $data['items'];
             $races = Race::whereIn('ulid', array_column($items, 'race_id'))->lockForUpdate()
                 ->with('prices', 'edition')->get()->keyBy('ulid');
             $participants = $user->participants()->whereIn('ulid', array_column($items, 'participant_id'))->get()->keyBy('ulid');

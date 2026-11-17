@@ -23,6 +23,8 @@ jobs:
       - run: cp .env.example .env && php artisan key:generate
       - name: Style (Pint)
         run: vendor/bin/pint --test
+      - name: Analyse statique (Larastan niveau 6)
+        run: vendor/bin/phpstan analyse --memory-limit=2G --no-progress
       - name: Tests (Pest)
         run: vendor/bin/pest
 

@@ -88,7 +88,7 @@ class UserResource extends Resource
             ])
             ->filters([
                 SelectFilter::make('role')->label('Rôle')->options(self::ROLE_LABELS)
-                    ->query(fn (Builder $query, array $data) => filled($data['value'] ?? null) ? $query->role($data['value']) : $query),
+                    ->query(fn (Builder $query, array $data) => filled($data['value'] ?? null) ? $query->whereHas('roles', fn (Builder $roles) => $roles->where('name', $data['value'])) : $query),
                 Filter::make('muted')->label('En sourdine dans le chat')->query(fn (Builder $query) => $query->where('chat_muted_until', '>', now())),
             ])
             ->recordActions([

@@ -16,7 +16,8 @@
     "add": "Ajouter",
     "me": "Moi",
     "required": "Ce champ est obligatoire",
-    "open": "Ouvrir"
+    "open": "Ouvrir",
+    "edit": "Modifier"
   },
   "tabs": {
     "home": "Accueil",
@@ -198,7 +199,8 @@
     "pay": "Payer {{amount}}",
     "reserved": "Vos places sont réservées 20 minutes pendant le paiement.",
     "infoFor": "Informations de {{name}}",
-    "accountPhone": "Votre téléphone"
+    "accountPhone": "Votre téléphone",
+    "emergency": "Contact d'urgence"
   },
   "payment": {
     "title": "Paiement",

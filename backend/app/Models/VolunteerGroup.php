@@ -9,7 +9,30 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 
+/**
+ * Colonnes de la table `volunteer_groups` (générées depuis le schéma).
+ *
+ * @property int $id
+ * @property string $ulid
+ * @property int $edition_id
+ * @property int $shift_id
+ * @property string $name
+ * @property string|null $description
+ * @property string|null $zone
+ * @property string|null $meeting_point
+ * @property float|null $lat
+ * @property float|null $lng
+ * @property int $required_count
+ * @property string $color
+ * @property array<array-key, mixed>|null $needed_languages
+ * @property array<array-key, mixed>|null $needed_skills
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
+ * @property-read GroupMembership $membership présent quand le groupe est chargé via VolunteerProfile::groups()
+ */
 class VolunteerGroup extends Model
 {
     use HasPublicUlid, SoftDeletes;
@@ -46,14 +69,14 @@ class VolunteerGroup extends Model
         return $this->belongsTo(VolunteerShift::class, 'shift_id');
     }
 
-    /** @return BelongsToMany<VolunteerProfile, $this> */
+    /** @return BelongsToMany<VolunteerProfile, $this, GroupMembership, 'membership'> */
     public function members(): BelongsToMany
     {
         return $this->belongsToMany(VolunteerProfile::class, 'volunteer_group_members', 'group_id', 'volunteer_profile_id')
-            ->withPivot('role')->withTimestamps();
+            ->using(GroupMembership::class)->as('membership')->withPivot('id', 'role')->withTimestamps();
     }
 
-    /** @return BelongsToMany<VolunteerProfile, $this> */
+    /** @return BelongsToMany<VolunteerProfile, $this, GroupMembership, 'membership'> */
     public function leads(): BelongsToMany
     {
         return $this->members()->wherePivot('role', 'lead');

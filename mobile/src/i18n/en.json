@@ -16,7 +16,8 @@
     "add": "Add",
     "me": "Me",
     "required": "This field is required",
-    "open": "Open"
+    "open": "Open",
+    "edit": "Edit"
   },
   "tabs": {
     "home": "Home",
@@ -198,7 +199,8 @@
     "pay": "Pay {{amount}}",
     "reserved": "Your places are held for 20 minutes during payment.",
     "infoFor": "Details for {{name}}",
-    "accountPhone": "Your phone"
+    "accountPhone": "Your phone",
+    "emergency": "Emergency contact"
   },
   "payment": {
     "title": "Payment",

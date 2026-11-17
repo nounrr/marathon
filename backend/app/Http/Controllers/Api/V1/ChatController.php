@@ -175,7 +175,7 @@ class ChatController extends Controller
     {
         abort_unless($this->chat->canRead($request->user(), $message->channel), 403);
         abort_unless($message->type === 'poll' && ! $message->isDeleted(), 404);
-        $data = $request->validate(['option_index' => ['required', 'integer', 'min:0', 'max:'.(count($message->meta['options'] ?? []) - 1)]]);
+        $data = $request->validate(['option_index' => ['required', 'integer', 'min:0', 'max:'.(count($message->pollOptions()) - 1)]]);
 
         $message->votes()->updateOrCreate(['user_id' => $request->user()->id], ['option_index' => $data['option_index']]);
 

@@ -98,28 +98,36 @@ class VolunteerService
             ->with('user', 'shifts', 'groups.shift')
             ->get()
             ->reject(fn (VolunteerProfile $profile) => $profile->groups->contains(fn (VolunteerGroup $other) => $other->shift->overlaps($group->shift)))
-            ->map(function (VolunteerProfile $profile) use ($group) {
-                $score = 0;
-                $reasons = [];
-
-                if ($profile->shifts->contains('id', $group->shift_id)) {
-                    $score += 3;
-                    $reasons[] = 'Disponible sur ce créneau';
-                }
-                $languages = array_intersect($group->needed_languages ?? [], $profile->languages ?? []);
-                $skills = array_intersect($group->needed_skills ?? [], $profile->skills ?? []);
-                $score += count($languages) + 2 * count($skills);
-
-                if ($languages !== []) {
-                    $reasons[] = 'Langues : '.implode(', ', $languages);
-                }
-                if ($skills !== []) {
-                    $reasons[] = 'Compétences : '.implode(', ', $skills);
-                }
-
-                return ['profile' => $profile, 'score' => $score, 'reasons' => $reasons];
-            })
+            ->map(fn (VolunteerProfile $profile) => [
+                'profile' => $profile,
+                'score' => $this->score($group, $profile),
+                'reasons' => $this->reasons($group, $profile),
+            ])
             ->sortByDesc('score')->take($limit)->values();
+    }
+
+    private function score(VolunteerGroup $group, VolunteerProfile $profile): int
+    {
+        return ($profile->shifts->contains('id', $group->shift_id) ? 3 : 0)
+            + count(array_intersect($group->needed_languages ?? [], $profile->languages ?? []))
+            + 2 * count(array_intersect($group->needed_skills ?? [], $profile->skills ?? []));
+    }
+
+    /**
+     * Raisons de la suggestion, affichées à l'admin.
+     *
+     * @return list<string>
+     */
+    private function reasons(VolunteerGroup $group, VolunteerProfile $profile): array
+    {
+        $languages = array_intersect($group->needed_languages ?? [], $profile->languages ?? []);
+        $skills = array_intersect($group->needed_skills ?? [], $profile->skills ?? []);
+
+        return array_values(array_filter([
+            $profile->shifts->contains('id', $group->shift_id) ? 'Disponible sur ce créneau' : null,
+            $languages !== [] ? 'Langues : '.implode(', ', $languages) : null,
+            $skills !== [] ? 'Compétences : '.implode(', ', $skills) : null,
+        ]));
     }
 
     /**
@@ -196,7 +204,7 @@ class VolunteerService
 
         $this->notifier->push($recipients, 'help_requested', [
             'name' => $profile->user->name,
-            'group' => $group?->name ?? '-',
+            'group' => $group->name ?? '-',
         ], ['alert_id' => $alert->ulid, 'group_id' => $group?->ulid, 'lat' => $alert->lat, 'lng' => $alert->lng], 'urgent');
 
         if ($group) {

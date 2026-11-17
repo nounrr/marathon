@@ -113,7 +113,7 @@ class VolunteerGroupResource extends Resource
                         $service = app(VolunteerService::class);
                         foreach ($record->members as $member) {
                             $role = in_array($member->id, array_map('intval', $data['leads'] ?? []), true) ? 'lead' : 'member';
-                            if ($member->pivot->role !== $role) {
+                            if ($member->membership->role !== $role) {
                                 $service->setRole($record, $member, $role);
                             }
                         }

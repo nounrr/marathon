@@ -7,6 +7,9 @@ use Illuminate\Validation\Rule;
 
 class ParticipantRequest extends FormRequest
 {
+    /**
+     * @return array<string, mixed>
+     */
     public function rules(): array
     {
         $required = $this->isMethod('POST') ? 'required' : 'sometimes';
