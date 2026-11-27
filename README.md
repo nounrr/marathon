@@ -14,7 +14,73 @@ Le projet suit le [cahier des charges](docs/cahier-des-charges.md). Il avance en
 
 ## Lancer le backend
 
-Prérequis : Docker. L'environnement local utilise Laravel Sail (MySQL 8, Redis, Mailpit).
+Deux façons : **sans Docker** (le plus simple pour commencer) ou **avec Docker** (Laravel Sail, plus proche de la production).
+
+### Sans Docker
+
+Prérequis : PHP 8.3 ou plus (extensions `pdo_sqlite`, `mbstring`, `intl`, `gd`, `zip`) et Composer.
+La base de données est un simple fichier SQLite : pas besoin d'installer MySQL ni Redis.
+
+```bash
+cd backend
+```
+
+```bash
+composer install
+```
+
+```bash
+cp .env.example .env
+```
+
+Dans `.env`, remplacer ces lignes :
+
+```dotenv
+DB_CONNECTION=sqlite
+DB_DATABASE=database/database.sqlite
+QUEUE_CONNECTION=sync
+CACHE_STORE=file
+SESSION_DRIVER=file
+MAIL_MAILER=log
+BROADCAST_CONNECTION=log
+APP_URL=http://localhost:8000
+```
+
+(supprimer `DB_HOST`, `DB_PORT`, `DB_USERNAME` et `DB_PASSWORD`). Puis :
+
+```bash
+php artisan key:generate
+```
+
+```bash
+touch database/database.sqlite
+```
+
+```bash
+php artisan migrate --seed
+```
+
+```bash
+php artisan db:seed --class=DemoSeeder
+```
+
+```bash
+php artisan storage:link
+```
+
+```bash
+php artisan serve
+```
+
+L'API répond sur http://localhost:8000/api/v1 et le panneau sur http://localhost:8000/admin.
+Les emails sont écrits dans `storage/logs/laravel.log`. Pour le chat en temps réel, mettre
+`BROADCAST_CONNECTION=reverb` et lancer en plus `php artisan reverb:start` (sans Docker non plus).
+
+Dans l'app mobile, mettre `EXPO_PUBLIC_API_URL=http://localhost:8000/api/v1`.
+
+### Avec Docker (Laravel Sail)
+
+Prérequis : Docker. Sail fournit MySQL 8, Redis et Mailpit.
 
 ```bash
 cd backend
